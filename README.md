@@ -30,16 +30,16 @@ Seeded from official and league schedules researched **as of 6 September 2026**.
 | Seattle Reign FC | Remaining 2026 NWSL homes through Nov 1 vs Orlando |
 | Seattle Storm | Remaining 2026 WNBA homes (Aces Sep 17, Wings Sep 23) |
 | UW Football | All 7 published 2026 homes |
-| UW Men’s Basketball | Published 2026-27 non-conference homes + Seattle Holiday Classic. **No invented Big Ten dates** |
-| UW Women’s Basketball | Dated homes only (Santa Clara, Dec 17) |
+| UW Men’s Basketball | Published 2026-27 non-conference homes, Seattle Holiday Classic, and dated Big Ten homes (verified Dec 8, 2026). Away and neutral games omitted |
+| UW Women’s Basketball | Published dated 2026-27 homes, including Big Ten (verified Dec 8, 2026) |
 | UW Volleyball / M+W Soccer | Remaining 2026 fall homes |
-| Seattle U M/W Basketball | Men: published non-conference homes + Holiday Classic. Women: all dated 2026-27 homes including WCC |
+| Seattle U M/W Basketball | Men: published non-conference homes, Holiday Classic, and dated WCC homes. Women: all dated 2026-27 homes including WCC. Tip times verified Dec 8, 2026 |
 | SPU Volleyball + Basketball | Remaining 2026 VB homes and published 2026-27 basketball homes with listed opponents |
 | O'Dea / Ballard / Roosevelt / Rainier Beach / Eastside Catholic / Bellevue HS Football | Remaining 2026 published homes only (Metro / KingCo). Sport tagged **HS Football** |
 | Touring / exhibit sports | **None upcoming** with a published Seattle-city date after Sep 6, 2026. Exhibition / Touring sport + tag is wired for when dates publish |
 | Seattle Torrent (PWHL) | Standings row only — 2026–27 Climate Pledge schedule unpublished |
 
-Away games are excluded. If a conference basketball slate, HS conference week, or touring date was not published yet, it was omitted rather than invented.
+Away games are excluded. If a conference basketball slate, HS conference week, or touring date was not published yet, it was omitted rather than invented. Big Ten and WCC Seattle home dates published as of Dec 8, 2026 are included.
 
 ## My teams, bundles, and group Saved
 
