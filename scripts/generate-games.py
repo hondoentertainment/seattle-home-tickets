@@ -76,6 +76,8 @@ MID = "Estimated mid-tier pair (two seats). Not a live quote — secondary and o
 PRO = MID + " Assumes lower-bowl / 200-level style inventory, not club or cheapest upper deck."
 COLLEGE = MID + " Campus reserved seating, not student or premium club."
 D2 = MID + " General reserved seating at a D-II venue."
+# Reuse an existing per-seat figure for newly added rows. Do not research a new price.
+CARRY = " Price estimate carried over from existing catalog rows for this team; not newly researched."
 
 games: list[dict] = []
 
@@ -194,7 +196,7 @@ k_rs_et = [
     ("2026-12-01", "Dallas Stars", "9:40p", 115),
     ("2026-12-03", "Dallas Stars", "9:40p", 112),
     ("2026-12-06", "Buffalo Sabres", "8:00p", 92),
-    ("2026-12-10", "Washington Capitals", "9:00p", 118),
+    ("2026-12-10", "Washington Capitals", "9:30p", 118),
     ("2026-12-12", "Nashville Predators", "10:00p", 95),
     ("2026-12-22", "San Jose Sharks", "9:40p", 85),
     ("2026-12-29", "Philadelphia Flyers", "9:40p", 100),
@@ -223,6 +225,12 @@ k_rs_et = [
 ]
 assert len(k_rs_et) == 41, len(k_rs_et)
 for iso, opp, et, each in k_rs_et:
+    src = k_rs_src
+    if iso == "2026-12-10" and opp == "Washington Capitals":
+        src += (
+            " Dec 10, 2026 vs Washington Capitals start time verified 6:30 PM PT"
+            " on Climate Pledge Arena (Dec 8, 2026)."
+        )
     games.append(
         game(
             "Seattle Kraken",
@@ -234,7 +242,7 @@ for iso, opp, et, each in k_rs_et:
             "KHN / national TBD",
             each,
             PRO + " Weeknight homes generally 6:40 PM PT per club; times can flex for national TV.",
-            k_rs_src,
+            src,
             "2026-27 NHL regular season (Seattle homes only; Finland Global Series omitted)",
         )
     )
@@ -339,18 +347,31 @@ for iso, opp, t, tv, each, extra in [
         )
     )
 
-# --- UW Men's Basketball published non-con homes + Holiday Classic; no undated Big Ten ---
-uwm_src = "GoHuskies.com 2026-27 non-conference schedule (Aug 25, 2026). Big Ten dates not yet published — omitted."
-for iso, opp, venue, each, extra, slug in [
-    ("2026-10-25", "Washington State (exhibition)", "Alaska Airlines Arena", 22, " Exhibition.", "uw-mbb-exh-20261025"),
-    ("2026-11-02", "Colgate", "Alaska Airlines Arena", 28, "", "uw-mbb-20261102"),
-    ("2026-11-09", "Mississippi Valley State", "Alaska Airlines Arena", 22, "", "uw-mbb-20261109"),
-    ("2026-11-19", "Utah Tech", "Alaska Airlines Arena", 26, "", "uw-mbb-20261119"),
-    ("2026-11-29", "Norfolk State", "Alaska Airlines Arena", 28, "", "uw-mbb-20261129"),
-    ("2026-12-08", "Southern Utah", "Alaska Airlines Arena", 26, "", "uw-mbb-20261208"),
-    ("2026-12-19", "Baylor", "Climate Pledge Arena", 75, " Seattle Holiday Classic; ticket includes SU vs WSU.", "uw-mbb-20261219"),
-    ("2026-12-28", "Cornell", "Alaska Airlines Arena", 32, "", "uw-mbb-20261228"),
+# --- UW Men's Basketball: non-conference homes, Holiday Classic, and dated Big Ten homes ---
+# time_pt stays "TBD" for rows whose clock was not part of the Dec 8, 2026 update.
+uwm_src = "GoHuskies.com 2026-27 men's basketball schedule (verified Dec 8, 2026)."
+uwm_season = "2026-27 NCAA men's basketball (published non-conference homes, Holiday Classic, and dated Big Ten homes)"
+for iso, opp, venue, time_pt, each, extra, slug in [
+    ("2026-10-25", "Washington State (exhibition)", "Alaska Airlines Arena", "TBD", 22, " Exhibition.", "uw-mbb-exh-20261025"),
+    ("2026-11-02", "Colgate", "Alaska Airlines Arena", "TBD", 28, "", "uw-mbb-20261102"),
+    ("2026-11-09", "Mississippi Valley State", "Alaska Airlines Arena", "TBD", 22, "", "uw-mbb-20261109"),
+    ("2026-11-19", "Utah Tech", "Alaska Airlines Arena", "TBD", 26, "", "uw-mbb-20261119"),
+    ("2026-11-29", "Norfolk State", "Alaska Airlines Arena", "TBD", 28, "", "uw-mbb-20261129"),
+    ("2026-12-08", "Southern Utah", "Alaska Airlines Arena", "7:00 PM", 26, "", "uw-mbb-20261208"),
+    ("2026-12-13", "UCLA", "Alaska Airlines Arena", "5:00 PM", 28, CARRY, "uw-mbb-20261213"),
+    ("2026-12-19", "Baylor", "Climate Pledge Arena", "7:00 PM", 75, " Seattle Holiday Classic; ticket includes SU vs WSU.", "uw-mbb-20261219"),
+    ("2026-12-28", "Cornell", "Alaska Airlines Arena", "7:00 PM", 32, "", "uw-mbb-20261228"),
+    ("2027-01-09", "Indiana", "Alaska Airlines Arena", "12:00 PM", 28, CARRY, "uw-mbb-20270109"),
+    ("2027-01-13", "Nebraska", "Alaska Airlines Arena", "8:00 PM", 28, CARRY, "uw-mbb-20270113"),
+    ("2027-01-20", "Northwestern", "Alaska Airlines Arena", "7:30 PM", 28, CARRY, "uw-mbb-20270120"),
+    ("2027-01-30", "Rutgers", "Alaska Airlines Arena", "1:00 PM", 28, CARRY, "uw-mbb-20270130"),
+    ("2027-02-10", "USC", "Alaska Airlines Arena", "7:30 PM", 28, CARRY, "uw-mbb-20270210"),
+    ("2027-02-20", "Maryland", "Alaska Airlines Arena", "2:00 PM", 28, CARRY, "uw-mbb-20270220"),
+    ("2027-02-23", "Illinois", "Alaska Airlines Arena", "7:00 PM", 28, CARRY, "uw-mbb-20270223"),
+    ("2027-02-27", "Purdue", "Alaska Airlines Arena", "5:30 PM", 28, CARRY, "uw-mbb-20270227"),
+    ("2027-03-06", "Oregon", "Alaska Airlines Arena", "7:00 PM", 28, CARRY, "uw-mbb-20270306"),
 ]:
+    tip = " Tip times TBA." if time_pt == "TBD" else ""
     games.append(
         game(
             "Washington Huskies",
@@ -358,33 +379,49 @@ for iso, opp, venue, each, extra, slug in [
             iso,
             opp,
             venue,
-            "TBD",
+            time_pt,
             "BTN+/TBD",
             each,
-            COLLEGE + extra + " Tip times TBA. Big Ten homes omitted until dated.",
+            COLLEGE + extra + tip,
             uwm_src,
-            "2026-27 NCAA men's basketball (published non-conference homes + Holiday Classic)",
+            uwm_season,
             slug,
         )
     )
 
-# --- UW Women's Basketball dated homes only ---
-games.append(
-    game(
-        "Washington Huskies",
-        "NCAA Women's Basketball",
-        "2026-12-17",
-        "Santa Clara",
-        "Alaska Airlines Arena",
-        "TBD",
-        "BTN+/TBD",
-        20,
-        COLLEGE + " Only dated 2026-27 home as of early Sep 2026. Big Ten homes not dated — omitted.",
-        "Wikipedia / GoHuskies 2026-27 WBB listings",
-        "2026-27 NCAA women's basketball (dated homes only)",
-        "uw-wbb-20261217",
+# --- UW Women's Basketball published dated homes, including Big Ten ---
+uww_src = "GoHuskies.com 2026-27 women's basketball schedule (verified Dec 8, 2026)."
+uww_season = "2026-27 NCAA women's basketball (published dated homes, including Big Ten)"
+for iso, opp, time_pt, each, extra, slug in [
+    ("2026-12-10", "Southern", "7:00 PM", 20, CARRY, "uw-wbb-20261210"),
+    ("2026-12-12", "Northern Colorado", "2:00 PM", 20, CARRY, "uw-wbb-20261212"),
+    ("2026-12-17", "Santa Clara", "7:00 PM", 20, "", "uw-wbb-20261217"),
+    ("2026-12-20", "Portland State", "2:00 PM", 20, CARRY, "uw-wbb-20261220"),
+    ("2027-01-02", "Wisconsin", "2:00 PM", 20, CARRY, "uw-wbb-20270102"),
+    ("2027-01-14", "Maryland", "6:00 PM", 20, CARRY, "uw-wbb-20270114"),
+    ("2027-01-17", "Purdue", "2:00 PM", 20, CARRY, "uw-wbb-20270117"),
+    ("2027-01-27", "Iowa", "6:00 PM", 20, CARRY, "uw-wbb-20270127"),
+    ("2027-02-07", "Indiana", "3:00 PM", 20, CARRY, "uw-wbb-20270207"),
+    ("2027-02-17", "Rutgers", "7:00 PM", 20, CARRY, "uw-wbb-20270217"),
+    ("2027-02-25", "Oregon", "7:30 PM", 20, CARRY, "uw-wbb-20270225"),
+    ("2027-02-28", "UCLA", "11:00 AM", 20, CARRY, "uw-wbb-20270228"),
+]:
+    games.append(
+        game(
+            "Washington Huskies",
+            "NCAA Women's Basketball",
+            iso,
+            opp,
+            "Alaska Airlines Arena",
+            time_pt,
+            "BTN+/TBD",
+            each,
+            COLLEGE + extra,
+            uww_src,
+            uww_season,
+            slug,
+        )
     )
-)
 
 # --- UW Volleyball remaining 2026 fall homes ---
 uwv_src = "GoHuskies.com 2026 volleyball schedule"
@@ -466,18 +503,28 @@ for iso, opp, t, each in [
         )
     )
 
-# --- Seattle U Men's Basketball published non-con homes + Holiday Classic ---
-su_m_src = "GoSeattleU.com 2026-27 MBB non-conference schedule (Aug 27, 2026). WCC dates not yet published — omitted."
-for iso, opp, venue, each, extra, slug in [
-    ("2026-11-07", "Portland State", "Redhawk Center", 18, " Homecoming.", "su-mbb-20261107"),
-    ("2026-11-11", "UTSA", "Redhawk Center", 16, "", "su-mbb-20261111"),
-    ("2026-11-14", "Idaho State", "Redhawk Center", 16, "", "su-mbb-20261114"),
-    ("2026-11-28", "UC Irvine", "Redhawk Center", 20, "", "su-mbb-20261128"),
-    ("2026-12-01", "Norfolk State", "Redhawk Center", 16, "", "su-mbb-20261201"),
-    ("2026-12-12", "Puget Sound", "Redhawk Center", 12, "", "su-mbb-20261212"),
-    ("2026-12-15", "Austin Peay", "Redhawk Center", 16, "", "su-mbb-20261215"),
-    ("2026-12-19", "Washington State", "Climate Pledge Arena", 45, " Seattle Holiday Classic (shared ticket with UW vs Baylor).", "su-mbb-20261219"),
-    ("2026-12-22", "UC Davis", "Redhawk Center", 16, "", "su-mbb-20261222"),
+# --- Seattle U Men's Basketball: non-conference homes, Holiday Classic, and dated WCC homes ---
+# time_pt stays "TBD" for rows whose clock was not part of the Dec 8, 2026 update.
+su_m_src = "GoSeattleU.com 2026-27 men's basketball schedule (verified Dec 8, 2026)."
+su_m_season = "2026-27 NCAA men's basketball (published non-conference homes, Holiday Classic, and dated WCC homes)"
+for iso, opp, venue, time_pt, each, extra, slug in [
+    ("2026-11-07", "Portland State", "Redhawk Center", "TBD", 18, " Homecoming.", "su-mbb-20261107"),
+    ("2026-11-11", "UTSA", "Redhawk Center", "TBD", 16, "", "su-mbb-20261111"),
+    ("2026-11-14", "Idaho State", "Redhawk Center", "TBD", 16, "", "su-mbb-20261114"),
+    ("2026-11-28", "UC Irvine", "Redhawk Center", "TBD", 20, "", "su-mbb-20261128"),
+    ("2026-12-01", "Norfolk State", "Redhawk Center", "TBD", 16, "", "su-mbb-20261201"),
+    ("2026-12-12", "Puget Sound", "Redhawk Center", "5:00 PM", 12, "", "su-mbb-20261212"),
+    ("2026-12-15", "Austin Peay", "Redhawk Center", "7:00 PM", 16, "", "su-mbb-20261215"),
+    ("2026-12-19", "Washington State", "Climate Pledge Arena", "4:30 PM", 45, " Seattle Holiday Classic (shared ticket with UW vs Baylor).", "su-mbb-20261219"),
+    ("2026-12-22", "UC Davis", "Redhawk Center", "7:00 PM", 16, "", "su-mbb-20261222"),
+    ("2027-01-02", "Loyola Marymount", "Redhawk Center", "7:00 PM", 16, " WCC." + CARRY, "su-mbb-20270102"),
+    ("2027-01-06", "Pepperdine", "Redhawk Center", "7:00 PM", 16, " WCC." + CARRY, "su-mbb-20270106"),
+    ("2027-01-13", "San Francisco", "Redhawk Center", "7:00 PM", 16, " WCC." + CARRY, "su-mbb-20270113"),
+    ("2027-01-20", "San Diego", "Redhawk Center", "7:00 PM", 16, " WCC." + CARRY, "su-mbb-20270120"),
+    ("2027-01-23", "Portland", "Redhawk Center", "7:00 PM", 16, " WCC." + CARRY, "su-mbb-20270123"),
+    ("2027-02-06", "Saint Mary's", "Climate Pledge Arena", "8:30 PM", 16, " WCC." + CARRY, "su-mbb-20270206"),
+    ("2027-02-16", "Santa Clara", "Climate Pledge Arena", "8:00 PM", 16, " WCC." + CARRY, "su-mbb-20270216"),
+    ("2027-02-20", "Denver", "Redhawk Center", "7:00 PM", 16, " WCC." + CARRY, "su-mbb-20270220"),
 ]:
     games.append(
         game(
@@ -486,35 +533,36 @@ for iso, opp, venue, each, extra, slug in [
             iso,
             opp,
             venue,
-            "TBD",
+            time_pt,
             "WCC Network/TBD",
             each,
             COLLEGE + extra,
             su_m_src,
-            "2026-27 NCAA men's basketball (published non-conference homes + Holiday Classic)",
+            su_m_season,
             slug,
         )
     )
 
 # --- Seattle U Women's Basketball published homes (non-con + dated WCC) ---
-su_w_src = "GoSeattleU.com 2026-27 WBB schedule (Sep 1, 2026). WCC homes are dated."
-for iso, opp, each, extra in [
-    ("2026-11-06", "UC Riverside", 14, ""),
-    ("2026-11-18", "Pacific Lutheran", 10, ""),
-    ("2026-11-25", "Weber State", 14, ""),
-    ("2026-11-29", "Montana", 14, ""),
-    ("2026-12-05", "North Texas", 16, ""),
-    ("2026-12-12", "Lewis & Clark", 10, ""),
-    ("2026-12-18", "Portland State", 14, ""),
-    ("2027-01-07", "Denver", 16, " WCC."),
-    ("2027-01-09", "San Diego", 16, " WCC."),
-    ("2027-01-21", "San Francisco", 16, " WCC."),
-    ("2027-01-23", "Pepperdine", 16, " WCC."),
-    ("2027-01-30", "Saint Mary's", 18, " WCC."),
-    ("2027-02-11", "Santa Clara", 16, " WCC."),
-    ("2027-02-13", "LMU", 16, " WCC."),
-    ("2027-02-20", "Portland", 16, " WCC / I-5 rival."),
-    ("2027-02-27", "Pacific", 16, " WCC regular-season home finale."),
+# time_pt stays "TBD" for rows whose clock was not part of the Dec 8, 2026 update.
+su_w_src = "GoSeattleU.com 2026-27 women's basketball schedule (verified Dec 8, 2026). WCC homes are dated."
+for iso, opp, time_pt, each, extra in [
+    ("2026-11-06", "UC Riverside", "TBD", 14, ""),
+    ("2026-11-18", "Pacific Lutheran", "TBD", 10, ""),
+    ("2026-11-25", "Weber State", "TBD", 14, ""),
+    ("2026-11-29", "Montana", "TBD", 14, ""),
+    ("2026-12-05", "North Texas", "TBD", 16, ""),
+    ("2026-12-12", "Lewis & Clark", "1:00 PM", 10, ""),
+    ("2026-12-18", "Portland State", "6:00 PM", 14, ""),
+    ("2027-01-07", "Denver", "6:00 PM", 16, " WCC."),
+    ("2027-01-09", "San Diego", "1:00 PM", 16, " WCC."),
+    ("2027-01-21", "San Francisco", "6:00 PM", 16, " WCC."),
+    ("2027-01-23", "Pepperdine", "1:00 PM", 16, " WCC."),
+    ("2027-01-30", "Saint Mary's", "1:00 PM", 18, " WCC."),
+    ("2027-02-11", "Santa Clara", "6:00 PM", 16, " WCC."),
+    ("2027-02-13", "LMU", "1:00 PM", 16, " WCC."),
+    ("2027-02-20", "Portland", "1:00 PM", 16, " WCC / I-5 rival."),
+    ("2027-02-27", "Pacific", "1:00 PM", 16, " WCC regular-season home finale."),
 ]:
     games.append(
         game(
@@ -523,7 +571,7 @@ for iso, opp, each, extra in [
             iso,
             opp,
             "Redhawk Center",
-            "TBD",
+            time_pt,
             "WCC Network/TBD",
             each,
             COLLEGE + extra,
@@ -854,12 +902,12 @@ payload = {
     "sources": [
         "MLB.com, CBS Sports, Baseball-Reference — Mariners 2026",
         "Seahawks.com schedule release; ESPN NFL 2026",
-        "NHL.com/Kraken schedule + preseason releases; Wikipedia 2026–27 Kraken season",
+        "NHL.com/Kraken schedule + preseason releases; Wikipedia 2026–27 Kraken season (Dec 10 vs Washington Capitals start verified Dec 8, 2026 on Climate Pledge Arena)",
         "SoundersFC / MLS / Ticketmaster 2026 home listings",
         "ReignFC.com 2026 single-match tickets",
         "Storm.wnba.com 2026 schedule; Climate Pledge Arena",
-        "GoHuskies.com football, MBB, WBB, volleyball, soccer 2026/26-27",
-        "GoSeattleU.com 2026-27 basketball non-conference schedules",
+        "GoHuskies.com football, MBB, WBB, volleyball, soccer 2026/26-27 (men's and women's basketball home dates and tip times verified Dec 8, 2026)",
+        "GoSeattleU.com 2026-27 basketball schedules (home dates and tip times verified Dec 8, 2026)",
         "SPUFalcons.com 2026 volleyball and 2026-27 basketball schedules",
         "ODea.org 2026 varsity football schedule",
         "Ballard High School athletics football schedule (as of 2026-09-04)",
@@ -870,8 +918,8 @@ payload = {
     "omissions": [
         "Kraken vs Carolina, Nov 12, 2026 at Veikkaus Arena (Helsinki) — not a Seattle home",
         "Seahawks Weeks 17–18 (at Carolina, at Rams) — road games",
-        "UW / Seattle U men's basketball conference homes without published dates (Big Ten / WCC weekly windows only)",
-        "UW women's basketball conference homes (opponents named, dates unpublished)",
+        "UW and Seattle U men's basketball conference homes — dated Big Ten and WCC Seattle homes are included (verified Dec 8, 2026). Away games and neutral-site tournaments, including the Las Vegas WCC Championship, remain omitted.",
+        "UW women's basketball conference homes — dated Big Ten Seattle homes are included (verified Dec 8, 2026). Away games and the Las Vegas Big Ten Tournament remain omitted.",
         "SPU basketball tournament placeholders (GNAC / NCAA) without a listed opponent",
         "Completed 2026 homes before the remaining-season window except where the club slate is specified as full-season (Seahawks, Kraken)",
         "Garfield, Nathan Hale, Issaquah remaining 2026 football homes — MaxPreps 26-27 pages list week-1 results only; later dates unpublished",
