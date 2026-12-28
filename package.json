@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "generate-games": "python3 scripts/generate-games.py",
     "refresh-stamp": "python3 scripts/write-refresh-stamp.py",
