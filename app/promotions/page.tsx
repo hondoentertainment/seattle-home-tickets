@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PromotionsCalendar } from "@/components/promotions-calendar";
 import { pageTitle } from "@/lib/brand";
+import { pacificTodayIso } from "@/lib/format";
 import { promotionsCatalog } from "@/lib/promotions";
 
 export const metadata: Metadata = {
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
   description:
     "Published promotional nights, theme matches, and giveaways for Seattle home games. Nothing invented.",
 };
+
+/** The upcoming list depends on today's date, so refresh hourly between deploys. */
+export const revalidate = 3600;
 
 export default function PromotionsPage() {
   return (
@@ -47,7 +51,7 @@ export default function PromotionsPage() {
       </details>
 
       <div className="mt-8">
-        <PromotionsCalendar />
+        <PromotionsCalendar renderedDay={pacificTodayIso()} />
       </div>
     </div>
   );

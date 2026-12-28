@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TeamMark } from "@/components/team-mark";
 import {
+  STANDINGS_FRESH_DAYS,
+  daysSince,
   standingHref,
+  standingIsStale,
   standingMark,
   standingSportLabel,
   standingsCatalog,
   type StandingRow,
 } from "@/lib/standings";
+import { formatGameDate } from "@/lib/format";
 import { pageTitle } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -16,8 +20,13 @@ export const metadata: Metadata = {
     "Published season standings for Seattle clubs and large high-school programs on this calendar. Upcoming sports are listed without invented records.",
 };
 
+/** Counts depend on today's date, so refresh hourly between deploys. */
+export const revalidate = 3600;
+
 export default function StandingsPage() {
   const published = standingsCatalog.rows.filter((row) => row.status === "published");
+  const age = daysSince(standingsCatalog.asOf);
+  const stale = age > STANDINGS_FRESH_DAYS;
   const upcoming = standingsCatalog.rows.filter((row) => row.status === "upcoming");
 
   return (
@@ -40,8 +49,18 @@ export default function StandingsPage() {
         </Link>
       </p>
 
-      <Section title="In season" rows={published} />
-      <Section title="Not started yet" rows={upcoming} />
+      {stale ? (
+        <p
+          role="note"
+          className="mt-4 max-w-2xl rounded-2xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm leading-6 text-foreground"
+        >
+          These records are {age} days old, from {formatGameDate(standingsCatalog.asOf)}. Seasons have
+          moved on since then. Use the source link on each card for the current table.
+        </p>
+      ) : null}
+
+      <Section title={stale ? "Last published records" : "In season"} rows={published} />
+      <Section title={stale ? "No record on file" : "Not started yet"} rows={upcoming} />
     </div>
   );
 }
@@ -77,7 +96,7 @@ function StandingCard({ row }: { row: StandingRow }) {
             <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
               {standingSportLabel(row)}
             </span>
-            {row.status === "upcoming" ? (
+            {row.status === "upcoming" && !standingIsStale(row) ? (
               <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold">
                 Upcoming
               </span>
@@ -96,7 +115,12 @@ function StandingCard({ row }: { row: StandingRow }) {
             {row.gamesBack != null ? ` · ${row.gamesBack} GB` : null}
             {row.streak ? ` · ${row.streak}` : null}
           </p>
-          {row.note ? <p className="mt-3 text-sm leading-6 text-muted">{row.note}</p> : null}
+          {row.note ? (
+            <p className="mt-3 text-sm leading-6 text-muted">
+              {standingIsStale(row) ? `On ${row.asOf}: ` : ""}
+              {row.note}
+            </p>
+          ) : null}
           <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs">
             <Link href={standingHref(row)} className="text-accent hover:underline">
               See games
@@ -109,7 +133,10 @@ function StandingCard({ row }: { row: StandingRow }) {
             >
               {row.source}
             </a>
-            <span className="text-muted">as of {row.asOf}</span>
+            <span className="text-muted">
+              as of {row.asOf}
+              {standingIsStale(row) ? " (old snapshot)" : ""}
+            </span>
           </p>
         </div>
       </div>

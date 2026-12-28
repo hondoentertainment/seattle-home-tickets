@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     "Catalog ticket counts and unofficial mid-tier estimate totals for published Seattle home games — not on-field W–L.",
 };
 
+/** Counts depend on today's date, so refresh hourly between deploys. */
+export const revalidate = 3600;
+
 export default function StatsPage() {
   const stats = catalogStats(2);
 
@@ -20,7 +23,7 @@ export default function StatsPage() {
         Ticket stats
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-        Unofficial mid-tier totals at 2 tickets
+        Games still to come, with unofficial mid-tier totals at 2 tickets
         {stats.dateFrom && stats.dateTo
           ? ` (${formatGameDate(stats.dateFrom)} – ${formatGameDate(stats.dateTo)})`
           : ""}
@@ -41,7 +44,7 @@ export default function StatsPage() {
 
       <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          ["Games", String(stats.gameCount)],
+          ["Upcoming games", String(stats.gameCount)],
           ["Teams", String(stats.teamCount)],
           ["Sports", String(stats.sportCount)],
           ["Venues", String(stats.venueCount)],

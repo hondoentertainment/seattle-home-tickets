@@ -42,7 +42,16 @@ export const EMPTY_STATE: ExplorerState = {
 
 function csv(value: string | null): string[] {
   if (!value) return [];
-  return value.split(",").map((item) => decodeURIComponent(item)).filter(Boolean);
+  return value.split(",").map(decodeItem).filter(Boolean);
+}
+
+/** A hand-edited or truncated link can hold a bare "%", which decodeURIComponent throws on. */
+function decodeItem(item: string): string {
+  try {
+    return decodeURIComponent(item);
+  } catch {
+    return item;
+  }
 }
 
 export function parseExplorerState(params: URLSearchParams): ExplorerState {
