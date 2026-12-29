@@ -7,6 +7,7 @@ import { SaveToggle } from "@/components/save-toggle";
 import { gameForId } from "@/lib/catalog";
 import { toast } from "@/lib/feedback";
 import { formatGameDateShort, formatUsd } from "@/lib/format";
+import { useToday } from "@/lib/use-today";
 import {
   CATEGORY_LABELS,
   promoHref,
@@ -36,17 +37,21 @@ function teamChipLabel(name: string): string {
   return name.replace("Seattle ", "").replace("Washington ", "UW ");
 }
 
-export function PromotionsCalendar() {
+export function PromotionsCalendar({ renderedDay }: { renderedDay: string }) {
   const { ids, qty } = useStoredShortlist();
   const [team, setTeam] = useState("");
+  const [showPast, setShowPast] = useState(false);
+  const today = useToday(renderedDay);
   const [openId, setOpenId] = useState<string | null>(null);
   const [weatherByDate, setWeatherByDate] = useState<Record<string, WeatherBlurb>>({});
   const saved = useMemo(() => new Set(ids), [ids]);
 
   const promos = useMemo(() => {
-    const rows = promotionsCatalog.promotions.filter((promo) => !team || promo.team === team);
+    const rows = promotionsCatalog.promotions.filter(
+      (promo) => (!team || promo.team === team) && (showPast ? promo.date < today : promo.date >= today),
+    );
     return [...rows].sort((a, b) => a.date.localeCompare(b.date) || a.team.localeCompare(b.team));
-  }, [team]);
+  }, [team, showPast, today]);
 
   const months = [...new Set(promos.map((promo) => monthKey(promo.date)))];
   const teamsWithPromos = [...new Set(promotionsCatalog.promotions.map((promo) => promo.team))].sort();
@@ -87,22 +92,38 @@ export function PromotionsCalendar() {
         ))}
       </div>
 
-      <p className="mt-3 text-xs text-muted">
-        {promos.length} {promos.length === 1 ? "night" : "nights"}
+      <button
+        type="button"
+        aria-pressed={showPast}
+        onClick={() => setShowPast((prev) => !prev)}
+        className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
+      >
+        {showPast ? "Show upcoming nights" : "Show past nights"}
+      </button>
+
+      <p className="mt-1 text-xs text-muted">
+        {promos.length} {showPast ? "past" : "upcoming"} {promos.length === 1 ? "night" : "nights"}
         {team ? ` · ${teamChipLabel(team)}` : ""}
       </p>
 
       {promos.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-card-border px-4 py-10 text-center">
-          <p className="text-sm font-medium text-foreground">No published promos</p>
-          <p className="mt-1 text-sm text-muted">Try All teams, or check Holidays for dated specials.</p>
-          <button
-            type="button"
-            onClick={() => setTeam("")}
-            className="mt-3 inline-flex min-h-11 items-center rounded-full border border-card-border px-3 text-xs"
-          >
-            Show all teams
-          </button>
+          <p className="text-sm font-medium text-foreground">
+            {showPast ? "No past promos" : "No upcoming promos published"}
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            The promo list was last updated {promotionsCatalog.asOf}. Check the club page for newer
+            nights, or Holidays for dated specials.
+          </p>
+          {team ? (
+            <button
+              type="button"
+              onClick={() => setTeam("")}
+              className="mt-3 inline-flex min-h-11 items-center rounded-full border border-card-border px-3 text-xs"
+            >
+              Show all teams
+            </button>
+          ) : null}
         </div>
       ) : (
         <div className="mt-6 space-y-8">

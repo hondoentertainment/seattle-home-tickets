@@ -1,6 +1,7 @@
 import catalogJson from "@/data/games.json";
 import venuesJson from "@/data/venues.json";
-import type { GamesCatalog, VenueProfile } from "@/lib/types";
+import { pacificTodayIso } from "@/lib/format";
+import type { Game, GamesCatalog, VenueProfile } from "@/lib/types";
 
 export const catalog = catalogJson as GamesCatalog;
 export const venues = venuesJson as Record<string, VenueProfile>;
@@ -14,6 +15,14 @@ export const allMonths = [
 export const allSpecialTags = [
   ...new Set(catalog.games.flatMap((game) => game.specialTags)),
 ].sort();
+
+/** Games from today (Pacific) onward. Played games stay in the catalog for saved lists. */
+export function upcomingGames(
+  today = pacificTodayIso(),
+  games: readonly Game[] = catalog.games,
+): Game[] {
+  return games.filter((game) => game.date >= today);
+}
 
 export function venueFor(name: string): VenueProfile | undefined {
   return venues[name];
@@ -50,8 +59,9 @@ export function isHolidayGame(game: { specialTags: string[] }): boolean {
   return game.specialTags.length > 0;
 }
 
-export function featuredHolidayGames(limit = 6) {
-  return [...catalog.games.filter(isHolidayGame)]
+export function featuredHolidayGames(limit = 6, today = pacificTodayIso()) {
+  return upcomingGames(today)
+    .filter(isHolidayGame)
     .sort((a, b) => {
       const ap = Math.min(...a.specialTags.map((tag) => HOLIDAY_PRIORITY.indexOf(tag)).filter((n) => n >= 0), 99);
       const bp = Math.min(...b.specialTags.map((tag) => HOLIDAY_PRIORITY.indexOf(tag)).filter((n) => n >= 0), 99);

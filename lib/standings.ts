@@ -1,4 +1,5 @@
 import standingsJson from "@/data/standings.json";
+import { pacificTodayIso, parseIsoDate } from "@/lib/format";
 import { markFor, sportTileLabel } from "@/lib/teams";
 import type { TeamMark } from "@/lib/teams";
 
@@ -58,4 +59,15 @@ export function standingHref(row: StandingRow): string {
   params.set("teams", row.team);
   if (row.sport.startsWith("NCAA") || row.sport.startsWith("HS")) params.set("sports", row.sport);
   return `/?${params.toString()}`;
+}
+
+/** A table older than this is shown as an old snapshot, not as the current season. */
+export const STANDINGS_FRESH_DAYS = 14;
+
+export function daysSince(iso: string, today = pacificTodayIso()): number {
+  return Math.max(0, Math.round((parseIsoDate(today) - parseIsoDate(iso)) / 86_400_000));
+}
+
+export function standingIsStale(row: Pick<StandingRow, "asOf">, today = pacificTodayIso()): boolean {
+  return daysSince(row.asOf, today) > STANDINGS_FRESH_DAYS;
 }

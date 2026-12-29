@@ -7,9 +7,9 @@ The GitHub repo and Vercel project stay `seattle-home-tickets`. User-facing name
 - **Home (`/`)** — Search + Filters, My teams chips + Home default control, game cards (date, monograms, price for qty, heart Save). First visit can pick teams in one short prompt. Header **Refresh** icon plus Profile. Mobile bottom nav: Home · Teams · Standings · More
 - **Holidays (`/holidays`)** — holiday showcase, badge key, and holiday-only browsing
 - **Teams (`/teams`)** — grouped Pro / College / Other tiles, Edit my teams sheet, plus Pin (college/HS tiles print the sport)
-- **Standings (`/standings`)** — published W–L / points tables per Seattle club; upcoming sports are listed without invented records
-- **Ticket Stats (`/stats`)** — published-catalog counts and unofficial qty-2 totals (not on-field W–L). `/ticket-stats` redirects here
-- **Promotions (`/promotions`)** — published theme nights / giveaways from `data/promotions.json` (incomplete calendars marked; nothing invented)
+- **Standings (`/standings`)** — published W–L / points tables per Seattle club; upcoming sports are listed without invented records. A table more than 14 days old is labeled an old snapshot
+- **Ticket Stats (`/stats`)** — counts and unofficial qty-2 totals for games still to come (not on-field W–L). `/ticket-stats` redirects here
+- **Promotions (`/promotions`)** — published theme nights / giveaways from `data/promotions.json` (incomplete calendars marked; nothing invented). Upcoming nights show first; past nights are one tap away
 - **Venues (`/venues`)** — neighborhood playbooks (arrive / rain / after) and a Home venue filter
 - **Profile (`/profile`)** — identity, My teams pin sheet, Saved, Alerts, default qty stepper / Home default control. Guest prefs work without Google
 - **Alerts (`/alerts`)** — in-app prefs only (price chips + toggles; no email or web-push yet)
@@ -150,7 +150,7 @@ What it **does**:
 - Runs `scripts/refresh-prices.py` (stub — live marketplace scrapes are not implemented)
 - Writes `data/refresh.json` (`lastChecked`, `catalogAsOf`, whether the seed matched)
 - Validates the stamp (`npm run validate-refresh`)
-- Lints and builds
+- Lints, tests and builds
 - If the catalog drifted from the seed: opens a PR (`chore/catalog-seed-drift`) for review
 - If the catalog matched: commits the last-checked stamp to `main` (rebase/retry on race; stamp PR if push is blocked) so Vercel redeploys and Home / footer update
 - Writes a job summary so each run is visible in the Actions log
@@ -195,7 +195,7 @@ npm run build
 npm start
 ```
 
-`npm run lint` runs ESLint. `npm run validate-refresh` checks `data/refresh.json` against `data/games.json` (same check the daily Action runs).
+`npm run lint` runs ESLint, `npm run typecheck` runs TypeScript, and `npm test` runs the unit tests in `tests/` (dates, filters, share links, saved lists, and the published data files). CI runs all of them plus a build on every pull request. `npm run validate-refresh` checks `data/refresh.json` against `data/games.json` (same check the daily Action runs).
 
 Data lives in [`data/games.json`](data/games.json). Published promotions live in [`data/promotions.json`](data/promotions.json). Types are in [`lib/types.ts`](lib/types.ts). To regenerate the game catalog after editing [`scripts/generate-games.py`](scripts/generate-games.py):
 

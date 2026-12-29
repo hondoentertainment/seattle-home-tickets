@@ -1,5 +1,5 @@
-import { catalog } from "@/lib/catalog";
-import { formatGameDateShort } from "@/lib/format";
+import { catalog, upcomingGames } from "@/lib/catalog";
+import { formatGameDateShort, pacificTodayIso } from "@/lib/format";
 import type { Game } from "@/lib/types";
 
 export type GameBundle = {
@@ -69,7 +69,7 @@ export function publishedBundles(games: readonly Game[] = catalog.games): GameBu
   return bundles;
 }
 
-export function upcomingBundles(limit = 3, fromIso?: string): GameBundle[] {
-  const today = fromIso ?? new Date().toISOString().slice(0, 10);
-  return publishedBundles().filter((bundle) => bundle.games.some((game) => game.date >= today)).slice(0, limit);
+/** Bundles built only from games still to come, on the Pacific calendar day. */
+export function upcomingBundles(limit = 3, today = pacificTodayIso()): GameBundle[] {
+  return publishedBundles(upcomingGames(today)).slice(0, limit);
 }

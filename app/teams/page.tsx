@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     "Seattle home teams as original color tiles. College and high-school tiles include the sport so football and basketball stay distinct.",
 };
 
+/** Counts depend on today's date, so refresh hourly between deploys. */
+export const revalidate = 3600;
+
 export default function TeamsPage() {
   const cards = teamCards();
   const grouped = TEAM_GROUPS.map((group) => ({
@@ -60,7 +63,9 @@ export default function TeamsPage() {
                       <span className="mt-1 block text-xs text-muted">{card.short}</span>
                     )}
                     <span className="mt-1 block text-xs text-muted">
-                      {card.gameCount} published home {card.gameCount === 1 ? "game" : "games"}
+                      {card.gameCount
+                        ? `${card.gameCount} upcoming home ${card.gameCount === 1 ? "game" : "games"}`
+                        : "No upcoming homes published"}
                     </span>
                   </span>
                 </Link>

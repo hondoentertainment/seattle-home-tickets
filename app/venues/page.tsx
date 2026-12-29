@@ -10,6 +10,9 @@ export const metadata: Metadata = {
     "Seattle-area venues on the published home calendar: address, transit, parking, indoor vs outdoor, and which teams play there.",
 };
 
+/** Counts depend on today's date, so refresh hourly between deploys. */
+export const revalidate = 3600;
+
 export default function VenuesPage() {
   const cards = venueCards();
 
@@ -36,7 +39,9 @@ export default function VenuesPage() {
               {venue.neighborhood} · {venue.address}
             </p>
             <p className="mt-3 text-xs text-muted">
-              {gameCount} published home {gameCount === 1 ? "game" : "games"}
+              {gameCount
+                ? `${gameCount} upcoming home ${gameCount === 1 ? "game" : "games"}`
+                : "No upcoming homes published"}
               {teams.length ? ` · ${teams.join(", ")}` : ""}
             </p>
             <details className="mt-3 text-sm text-muted">

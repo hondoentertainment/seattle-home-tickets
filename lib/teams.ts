@@ -1,4 +1,5 @@
-import { catalog } from "@/lib/catalog";
+import { catalog, upcomingGames } from "@/lib/catalog";
+import { pacificTodayIso } from "@/lib/format";
 
 export type TeamMark = {
   team: string;
@@ -8,6 +9,7 @@ export type TeamMark = {
   bg: string;
   fg: string;
   ring: string;
+  /** Homes still to come. */
   gameCount: number;
 };
 
@@ -75,14 +77,15 @@ function staticProMark(team: string): Omit<TeamMark, "gameCount"> | undefined {
   return PRO_MARKS.find((mark) => mark.team === team);
 }
 
-let cardsCache: TeamMark[] | null = null;
+let cardsCache: { today: string; cards: TeamMark[] } | null = null;
 
-export function teamCards(): TeamMark[] {
-  if (cardsCache) return cardsCache;
+export function teamCards(today = pacificTodayIso()): TeamMark[] {
+  if (cardsCache?.today === today) return cardsCache.cards;
+  const upcoming = upcomingGames(today);
   const cards: TeamMark[] = [];
   for (const mark of PRO_MARKS) {
-    const gameCount = catalog.games.filter((game) => game.team === mark.team).length;
-    if (gameCount) cards.push({ ...mark, gameCount });
+    const gameCount = upcoming.filter((game) => game.team === mark.team).length;
+    if (catalog.games.some((game) => game.team === mark.team)) cards.push({ ...mark, gameCount });
   }
   const schoolPairs = new Map<string, TeamMark>();
   for (const game of catalog.games) {
@@ -94,7 +97,7 @@ export function teamCards(): TeamMark[] {
       ...colors,
       team: game.team,
       sport: game.sport,
-      gameCount: catalog.games.filter((row) => row.team === game.team && row.sport === game.sport).length,
+      gameCount: upcoming.filter((row) => row.team === game.team && row.sport === game.sport).length,
     });
   }
   cards.push(
@@ -102,7 +105,7 @@ export function teamCards(): TeamMark[] {
       (a, b) => a.team.localeCompare(b.team) || (a.sport ?? "").localeCompare(b.sport ?? ""),
     ),
   );
-  cardsCache = cards;
+  cardsCache = { today, cards };
   return cards;
 }
 

@@ -1,4 +1,5 @@
-import { catalog, isHolidayGame, monthLabel } from "@/lib/catalog";
+import { isHolidayGame, monthLabel, upcomingGames } from "@/lib/catalog";
+import { pacificTodayIso } from "@/lib/format";
 import { estimateForQty } from "@/lib/quantity";
 import type { Game } from "@/lib/types";
 
@@ -23,8 +24,9 @@ function tally(games: readonly Game[], keyOf: (game: Game) => string, qty: numbe
     .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
 }
 
-export function catalogStats(qty = 2) {
-  const games = catalog.games;
+/** Totals for games still to come. A played game is not something to buy a ticket for. */
+export function catalogStats(qty = 2, today = pacificTodayIso()) {
+  const games = upcomingGames(today);
   const total = games.reduce((sum, game) => sum + estimateForQty(game.estPriceEachUsd, qty), 0);
   const holidayGames = games.filter(isHolidayGame);
   const byMonth = tally(games, (game) => game.date.slice(0, 7), qty)

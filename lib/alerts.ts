@@ -1,4 +1,5 @@
-import { catalog, venueFor } from "@/lib/catalog";
+import { catalog, upcomingGames, venueFor } from "@/lib/catalog";
+import { pacificTodayIso } from "@/lib/format";
 import { promotionsCatalog } from "@/lib/promotions";
 import type { Game, WeatherBlurb } from "@/lib/types";
 
@@ -94,11 +95,12 @@ export function matchAlerts(
   savedIds: readonly string[],
   weatherByDate: Record<string, WeatherBlurb>,
   games: readonly Game[] = catalog.games,
+  now = new Date(),
 ): AlertMatch[] {
-  const tomorrow = pacificTomorrowIso();
+  const tomorrow = pacificTomorrowIso(now);
   const saved = new Set(savedIds);
   const hits: AlertMatch[] = [];
-  for (const game of games) {
+  for (const game of upcomingGames(pacificTodayIso(now), games)) {
     const reasons: AlertMatchReason[] = [];
     if (prefs.priceUnder != null && game.estPriceEachUsd <= prefs.priceUnder) {
       reasons.push("price");
