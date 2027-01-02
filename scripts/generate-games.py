@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
+from statistics import median
 
 AS_OF = "2026-09-06"
 
@@ -382,7 +384,7 @@ for iso, opp, t, tv, each, extra in [
     )
 
 # --- UW Men's Basketball published non-con homes + Holiday Classic; no undated Big Ten ---
-uwm_src = "GoHuskies.com 2026-27 non-conference schedule (Aug 25, 2026). Big Ten dates not yet published — omitted."
+uwm_src = "GoHuskies.com 2026-27 non-conference schedule (Aug 25, 2026). Big Ten dates come from the daily feed."
 for iso, opp, venue, each, extra, slug in [
     ("2026-10-25", "Washington State (exhibition)", "Alaska Airlines Arena", 22, " Exhibition.", "uw-mbb-exh-20261025"),
     ("2026-11-02", "Colgate", "Alaska Airlines Arena", 28, "", "uw-mbb-20261102"),
@@ -403,7 +405,7 @@ for iso, opp, venue, each, extra, slug in [
             "TBD",
             "BTN+/TBD",
             each,
-            COLLEGE + extra + " Tip times TBA. Big Ten homes omitted until dated.",
+            COLLEGE + extra,
             uwm_src,
             "2026-27 NCAA men's basketball (published non-conference homes + Holiday Classic)",
             slug,
@@ -421,7 +423,7 @@ games.append(
         "TBD",
         "BTN+/TBD",
         20,
-        COLLEGE + " Only dated 2026-27 home as of early Sep 2026. Big Ten homes not dated — omitted.",
+        COLLEGE + "",
         "Wikipedia / GoHuskies 2026-27 WBB listings",
         "2026-27 NCAA women's basketball (dated homes only)",
         "uw-wbb-20261217",
@@ -509,7 +511,7 @@ for iso, opp, t, each in [
     )
 
 # --- Seattle U Men's Basketball published non-con homes + Holiday Classic ---
-su_m_src = "GoSeattleU.com 2026-27 MBB non-conference schedule (Aug 27, 2026). WCC dates not yet published — omitted."
+su_m_src = "GoSeattleU.com 2026-27 MBB non-conference schedule (Aug 27, 2026). WCC dates come from the daily feed."
 for iso, opp, venue, each, extra, slug in [
     ("2026-11-07", "Portland State", "Redhawk Center", 18, " Homecoming.", "su-mbb-20261107"),
     ("2026-11-11", "UTSA", "Redhawk Center", 16, "", "su-mbb-20261111"),
@@ -801,6 +803,118 @@ for iso, opp in [
         )
     )
 
+# --- Other clubs: daily league feeds on top of the researched list above ---
+# A feed row updates the researched game on the same date, or moves it when the
+# same opponent was rescheduled. Ids stay, so saved lists keep working. Prices
+# are never read from a feed: new games carry over the club's median estimate.
+FEED_SEASONS = {
+    "nhl": "{} NHL season",
+    "seahawks": "{} NFL season",
+    "storm": "{} WNBA regular season",
+    "sounders": "{} MLS season",
+    "reign": "{} NWSL regular season",
+    "uw-football": "{} FBS season",
+    "uw-mbb": "{} NCAA men's basketball",
+    "uw-wbb": "{} NCAA women's basketball",
+    "su-mbb": "{} NCAA men's basketball",
+    "su-wbb": "{} NCAA women's basketball",
+}
+# These play spring to fall, so the calendar year names the season.
+YEAR_SEASONS = {"storm", "sounders", "reign"}
+MOVED_WITHIN_DAYS = 60
+
+
+def same_club(a: str, b: str) -> bool:
+    """'Washington State (exhibition)' is 'Washington State'; 'LMU' is not matched."""
+
+    def plain(name: str) -> str:
+        text = unicodedata.normalize("NFD", name.split(" (")[0])
+        return "".join(c for c in text if c.isalnum()).lower()
+
+    return plain(a) == plain(b)
+
+
+def days_apart(a: str, b: str) -> int:
+    return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+
+
+def merge_feed(name: str) -> None:
+    path = FEEDS / f"{name}.json"
+    if not path.is_file():
+        return
+    feed = json.loads(path.read_text())
+    rows = feed["games"]
+    if not rows:
+        return
+    club = [g for g in games if g["team"] == feed["team"] and g["sport"] == feed["sport"]]
+    regular = [g for g in club if "-pre-" not in g["id"] and "exhibition" not in g["opponent"]]
+    each = round(median(g["estPriceEachUsd"] for g in regular))
+    last_seeded = max(g["date"] for g in regular)
+    by_date = {g["date"]: g for g in regular}
+    dates = {row["date"] for row in rows}
+    loose = [g for g in regular if g["date"] not in dates]
+    source = f"{feed['source']} (checked daily)"
+    opened: set[str] = set()
+    for row in rows:
+        known = by_date.get(row["date"])
+        if known is None:
+            known = next(
+                (
+                    g
+                    for g in loose
+                    if same_club(g["opponent"], row["opponent"])
+                    and days_apart(g["date"], row["date"]) <= MOVED_WITHIN_DAYS
+                ),
+                None,
+            )
+            if known:
+                loose.remove(known)
+                known["date"], known["day"] = row["date"], dow(row["date"])
+        if known:
+            if row["timePt"] != "TBD":
+                known["timePt"] = row["timePt"]
+            if row["tv"] != "TBD":
+                known["tv"] = row["tv"]
+            known["venue"] = row["venue"]
+            known["source"] += f"; {source}"
+            continue
+        year = row["date"][:4]
+        season = year if name in YEAR_SEASONS else feed["season"]
+        if name in YEAR_SEASONS and row["date"] > last_seeded and year not in opened:
+            opened.add(year)
+            if year > last_seeded[:4]:
+                home_openers.add(row["id"])
+        college = feed["sport"].startswith("NCAA")
+        games.append(
+            game(
+                feed["team"],
+                feed["sport"],
+                row["date"],
+                row["opponent"],
+                row["venue"],
+                row["timePt"],
+                row["tv"],
+                each,
+                (COLLEGE if college else PRO)
+                + " Carried over from this club's usual estimate; this game was not researched."
+                + (" Conference games often cost more." if college else ""),
+                source,
+                FEED_SEASONS[name].format(season),
+                slug=row["id"],
+            )
+        )
+    # A researched game inside the feed's dates that the feed no longer lists was
+    # cancelled or moved away. Games the feed has not reached yet stay.
+    first, last = rows[0]["date"], rows[-1]["date"]
+    for g in loose:
+        if first < g["date"] < last and g["date"] > feed["asOf"]:
+            games.remove(g)
+            print(f"dropped {g['id']}: not in the {name} feed")
+
+
+for feed_name in FEED_SEASONS:
+    merge_feed(feed_name)
+
 MEN_SPORTS = {
     "MLB",
     "NFL",
@@ -914,6 +1028,8 @@ payload = {
     "sources": [
         "MLB.com, CBS Sports, Baseball-Reference — Mariners 2026",
         "MLB Stats API — Mariners schedule from 2027 on, checked daily",
+        "NHL schedule — Kraken homes, checked daily",
+        "ESPN schedules — Seahawks, Storm, Sounders, Reign, UW football and basketball, Seattle U basketball, checked daily",
         "Seahawks.com schedule release; ESPN NFL 2026",
         "NHL.com/Kraken schedule + preseason releases; Wikipedia 2026–27 Kraken season",
         "SoundersFC / MLS / Ticketmaster 2026 home listings",
@@ -931,8 +1047,6 @@ payload = {
     "omissions": [
         "Kraken vs Carolina, Nov 12, 2026 at Veikkaus Arena (Helsinki) — not a Seattle home",
         "Seahawks Weeks 17–18 (at Carolina, at Rams) — road games",
-        "UW / Seattle U men's basketball conference homes without published dates (Big Ten / WCC weekly windows only)",
-        "UW women's basketball conference homes (opponents named, dates unpublished)",
         "SPU basketball tournament placeholders (GNAC / NCAA) without a listed opponent",
         "Completed 2026 homes before the remaining-season window except where the club slate is specified as full-season (Seahawks, Kraken)",
         "Garfield, Nathan Hale, Issaquah remaining 2026 football homes — MaxPreps 26-27 pages list week-1 results only; later dates unpublished",

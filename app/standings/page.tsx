@@ -10,7 +10,6 @@ import {
   standingsCatalog,
   type StandingRow,
 } from "@/lib/standings";
-import { feeds } from "@/lib/feeds";
 import { formatGameDate } from "@/lib/format";
 import { pageTitle } from "@/lib/brand";
 
@@ -19,8 +18,6 @@ export const metadata: Metadata = {
   description:
     "Published season standings for Seattle clubs and large high-school programs on this calendar. Upcoming sports are listed without invented records.",
 };
-
-const feedTeams = new Intl.ListFormat("en-US").format(feeds.map((feed) => `The ${feed.team}`));
 
 /** Counts depend on today's date, so refresh hourly between deploys. */
 export const revalidate = 3600;
@@ -42,9 +39,10 @@ export default function StandingsPage() {
         Standings
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-        Records come from the source named on each card. {feedTeams} are checked
-        every morning against the league feed. Other clubs are copied by hand, and each card
-        shows the date. Where no table was published, the card says so instead of guessing.
+        Records come from the source named on each card. The pro clubs, UW football and
+        basketball, and Seattle U basketball are checked every morning. Seattle Pacific and
+        high schools are copied by hand, and each card shows the date. Where no table was
+        published, the card says so instead of guessing.
       </p>
       <p className="mt-3 text-sm">
         <Link href="/stats" className="text-accent hover:underline">

@@ -42,7 +42,7 @@ def main() -> None:
         "priceRefresh": "not-scraped",
         "feeds": feed_dates(),
         "notes": (
-            "Validated the published seed and read the official league feeds. "
+            "Validated the published seed and read the league feeds. "
             "Did not invent dates or scrape live ticket prices."
             if matches
             else "Seed and data/games.json differ. Open a PR with the regenerated catalog; do not invent dates."

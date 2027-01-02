@@ -1,0 +1,365 @@
+{
+  "source": "NHL schedule",
+  "sourceUrl": "https://www.nhl.com/kraken/schedule",
+  "team": "Seattle Kraken",
+  "sport": "NHL",
+  "season": "2026-27",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "kraken-nhl-20261004",
+      "date": "2026-10-04",
+      "opponent": "Calgary Flames",
+      "venue": "Climate Pledge Arena",
+      "timePt": "5:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261006",
+      "date": "2026-10-06",
+      "opponent": "Vegas Golden Knights",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261020",
+      "date": "2026-10-20",
+      "opponent": "Detroit Red Wings",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261022",
+      "date": "2026-10-22",
+      "opponent": "Utah Mammoth",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+ / HULU / Disney+"
+    },
+    {
+      "id": "kraken-nhl-20261024",
+      "date": "2026-10-24",
+      "opponent": "Minnesota Wild",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261028",
+      "date": "2026-10-28",
+      "opponent": "Toronto Maple Leafs",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261104",
+      "date": "2026-11-04",
+      "opponent": "Calgary Flames",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261107",
+      "date": "2026-11-07",
+      "opponent": "New York Rangers",
+      "venue": "Climate Pledge Arena",
+      "timePt": "2:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261119",
+      "date": "2026-11-19",
+      "opponent": "Vancouver Canucks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261123",
+      "date": "2026-11-23",
+      "opponent": "Anaheim Ducks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261125",
+      "date": "2026-11-25",
+      "opponent": "Chicago Blackhawks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261128",
+      "date": "2026-11-28",
+      "opponent": "Edmonton Oilers",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261201",
+      "date": "2026-12-01",
+      "opponent": "Dallas Stars",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261203",
+      "date": "2026-12-03",
+      "opponent": "Dallas Stars",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+ / HULU / Disney+"
+    },
+    {
+      "id": "kraken-nhl-20261206",
+      "date": "2026-12-06",
+      "opponent": "Buffalo Sabres",
+      "venue": "Climate Pledge Arena",
+      "timePt": "5:00 PM",
+      "tv": "NHLN / Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261210",
+      "date": "2026-12-10",
+      "opponent": "Washington Capitals",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:30 PM",
+      "tv": "ESPN"
+    },
+    {
+      "id": "kraken-nhl-20261212",
+      "date": "2026-12-12",
+      "opponent": "Nashville Predators",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261222",
+      "date": "2026-12-22",
+      "opponent": "San Jose Sharks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20261229",
+      "date": "2026-12-29",
+      "opponent": "Philadelphia Flyers",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270102",
+      "date": "2027-01-02",
+      "opponent": "New York Islanders",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270103",
+      "date": "2027-01-03",
+      "opponent": "Vancouver Canucks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "5:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270105",
+      "date": "2027-01-05",
+      "opponent": "Tampa Bay Lightning",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270112",
+      "date": "2027-01-12",
+      "opponent": "Florida Panthers",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270116",
+      "date": "2027-01-16",
+      "opponent": "San Jose Sharks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270118",
+      "date": "2027-01-18",
+      "opponent": "Columbus Blue Jackets",
+      "venue": "Climate Pledge Arena",
+      "timePt": "1:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270131",
+      "date": "2027-01-31",
+      "opponent": "New Jersey Devils",
+      "venue": "Climate Pledge Arena",
+      "timePt": "1:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270203",
+      "date": "2027-02-03",
+      "opponent": "Montréal Canadiens",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270213",
+      "date": "2027-02-13",
+      "opponent": "St. Louis Blues",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270215",
+      "date": "2027-02-15",
+      "opponent": "Pittsburgh Penguins",
+      "venue": "Climate Pledge Arena",
+      "timePt": "1:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270217",
+      "date": "2027-02-17",
+      "opponent": "Ottawa Senators",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270222",
+      "date": "2027-02-22",
+      "opponent": "Boston Bruins",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270227",
+      "date": "2027-02-27",
+      "opponent": "Winnipeg Jets",
+      "venue": "Climate Pledge Arena",
+      "timePt": "4:00 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270311",
+      "date": "2027-03-11",
+      "opponent": "Los Angeles Kings",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:30 PM",
+      "tv": "ESPN+ / HULU / Disney+"
+    },
+    {
+      "id": "kraken-nhl-20270313",
+      "date": "2027-03-13",
+      "opponent": "Edmonton Oilers",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270315",
+      "date": "2027-03-15",
+      "opponent": "St. Louis Blues",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270319",
+      "date": "2027-03-19",
+      "opponent": "Colorado Avalanche",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270321",
+      "date": "2027-03-21",
+      "opponent": "Los Angeles Kings",
+      "venue": "Climate Pledge Arena",
+      "timePt": "5:00 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270323",
+      "date": "2027-03-23",
+      "opponent": "Vegas Golden Knights",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270325",
+      "date": "2027-03-25",
+      "opponent": "Anaheim Ducks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KING / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270330",
+      "date": "2027-03-30",
+      "opponent": "Utah Mammoth",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:40 PM",
+      "tv": "Prime Video / KONG"
+    },
+    {
+      "id": "kraken-nhl-20270403",
+      "date": "2027-04-03",
+      "opponent": "Winnipeg Jets",
+      "venue": "Climate Pledge Arena",
+      "timePt": "4:00 PM",
+      "tv": "Prime Video / KONG"
+    }
+  ],
+  "standings": [
+    {
+      "id": "kraken-nhl-2026-27",
+      "team": "Seattle Kraken",
+      "sport": "NHL",
+      "league": "NHL",
+      "conference": "Western Conference",
+      "division": "Pacific",
+      "season": "2026-27",
+      "status": "published",
+      "final": false,
+      "wins": 16,
+      "losses": 15,
+      "otLosses": 7,
+      "gamesPlayed": 38,
+      "points": 39,
+      "rank": 6,
+      "rankOf": 8,
+      "streak": "L1",
+      "last10": "2-3-5",
+      "recordLabel": "16–15–7",
+      "positionLabel": "6th in Pacific · 39 pts",
+      "source": "NHL standings",
+      "sourceUrl": "https://www.nhl.com/standings",
+      "asOf": "2027-01-02"
+    }
+  ]
+}

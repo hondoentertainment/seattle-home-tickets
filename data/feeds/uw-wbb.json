@@ -1,0 +1,177 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/womens-college-basketball/team/_/id/264",
+  "team": "Washington Huskies",
+  "sport": "NCAA Women's Basketball",
+  "season": "2026-27",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "uw-wbb-20261102",
+      "date": "2026-11-02",
+      "opponent": "UC San Diego",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "11:00 AM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20261105",
+      "date": "2026-11-05",
+      "opponent": "Pacific",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20261112",
+      "date": "2026-11-12",
+      "opponent": "Cal State Bakersfield",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20261120",
+      "date": "2026-11-20",
+      "opponent": "Stanford",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "Peacock / NBCSN"
+    },
+    {
+      "id": "uw-wbb-20261122",
+      "date": "2026-11-22",
+      "opponent": "Cal Poly",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "2:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20261205",
+      "date": "2026-12-05",
+      "opponent": "USC",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "3:00 PM",
+      "tv": "NBCSN"
+    },
+    {
+      "id": "uw-wbb-20261210",
+      "date": "2026-12-10",
+      "opponent": "Southern",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20261212",
+      "date": "2026-12-12",
+      "opponent": "Northern Colorado",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "2:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20261217",
+      "date": "2026-12-17",
+      "opponent": "Santa Clara",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20261220",
+      "date": "2026-12-20",
+      "opponent": "Portland State",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "2:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20270102",
+      "date": "2027-01-02",
+      "opponent": "Wisconsin",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "2:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-wbb-20270114",
+      "date": "2027-01-14",
+      "opponent": "Maryland",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "6:00 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-wbb-20270117",
+      "date": "2027-01-17",
+      "opponent": "Purdue",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "2:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "uw-wbb-20270127",
+      "date": "2027-01-27",
+      "opponent": "Iowa",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "6:00 PM",
+      "tv": "Peacock / NBCSN"
+    },
+    {
+      "id": "uw-wbb-20270207",
+      "date": "2027-02-07",
+      "opponent": "Indiana",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "3:00 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-wbb-20270217",
+      "date": "2027-02-17",
+      "opponent": "Rutgers",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "uw-wbb-20270225",
+      "date": "2027-02-25",
+      "opponent": "Oregon",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:30 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-wbb-20270228",
+      "date": "2027-02-28",
+      "opponent": "UCLA",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "11:00 AM",
+      "tv": "BTN"
+    }
+  ],
+  "standings": [
+    {
+      "id": "uw-wbb-2026-27",
+      "team": "Washington Huskies",
+      "sport": "NCAA Women's Basketball",
+      "league": "NCAA",
+      "conference": "Big Ten",
+      "season": "2026-27",
+      "status": "published",
+      "final": false,
+      "wins": 13,
+      "losses": 1,
+      "gamesPlayed": 14,
+      "recordLabel": "13–1",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/womens-college-basketball/team/_/id/264",
+      "asOf": "2027-01-02",
+      "positionLabel": "1–1 in the Big Ten",
+      "conferenceWins": 1,
+      "conferenceLosses": 1,
+      "streak": "W5"
+    }
+  ]
+}

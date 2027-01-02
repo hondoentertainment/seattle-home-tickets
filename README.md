@@ -28,14 +28,14 @@ Seeded from official and league schedules researched **as of 6 September 2026**.
 | Seattle Mariners | 2026 homes from Sep 6, then every home from the official MLB schedule (81 for 2027), checked daily |
 | Seattle Seahawks | Full 2026 regular-season home slate (Weeks 17–18 are road) |
 | Seattle Kraken | 2 home preseason + all 41 Climate Pledge regular-season homes through Apr 2027. Finland Global Series omitted |
-| Seattle Sounders FC | Remaining 2026 MLS homes through Decision Day (Nov 7 vs LAFC) |
-| Seattle Reign FC | Remaining 2026 NWSL homes through Nov 1 vs Orlando |
-| Seattle Storm | Remaining 2026 WNBA homes (Aces Sep 17, Wings Sep 23) |
+| Seattle Sounders FC | 2026 homes from Sep 6, then every listed home from the daily feed (7 so far for 2027) |
+| Seattle Reign FC | 2026 homes from Sep 6, then every home from the daily feed (15 for 2027) |
+| Seattle Storm | 2026 homes from Sep 6, then every home from the daily feed (25 for 2027) |
 | UW Football | All 7 published 2026 homes |
-| UW Men’s Basketball | Published 2026-27 non-conference homes + Seattle Holiday Classic. **No invented Big Ten dates** |
-| UW Women’s Basketball | Dated homes only (Santa Clara, Dec 17) |
+| UW Men’s Basketball | Every home from the daily feed, Big Ten included |
+| UW Women’s Basketball | Every home from the daily feed, Big Ten included |
 | UW Volleyball / M+W Soccer | Remaining 2026 fall homes |
-| Seattle U M/W Basketball | Men: published non-conference homes + Holiday Classic. Women: all dated 2026-27 homes including WCC |
+| Seattle U M/W Basketball | Every home from the daily feed, WCC included, plus the Holiday Classic |
 | SPU Volleyball + Basketball | Remaining 2026 VB homes and published 2026-27 basketball homes with listed opponents |
 | O'Dea / Ballard / Roosevelt / Rainier Beach / Eastside Catholic / Bellevue HS Football | Remaining 2026 published homes only (Metro / KingCo). Sport tagged **HS Football** |
 | Touring / exhibit sports | **None upcoming** with a published Seattle-city date after Sep 6, 2026. Exhibition / Touring sport + tag is wired for when dates publish |
@@ -151,7 +151,7 @@ What it **does**:
 
 - Checks out `main` (not the triggering branch)
 - Regenerates `data/games.json` from `scripts/generate-games.py` (published-date seed)
-- Reads official league feeds with `scripts/sync-feeds.py` into `data/feeds/`, then merges them into the catalog and standings. Today that is the Mariners schedule and record from the MLB Stats API. A feed that fails, or returns a partial schedule or a record that does not add up, keeps its last good file
+- Reads league feeds with `scripts/sync-feeds.py` into `data/feeds/`, then merges them into the catalog and standings. Those are the MLB Stats API (Mariners), the NHL schedule and standings (Kraken), and ESPN's public schedule and standings JSON (Seahawks, Storm, Sounders, Reign, UW football and basketball, Seattle U basketball). ESPN and the NHL do not document these addresses, so they can change without notice. A feed that fails, returns a partial schedule, loses more than half its upcoming games, or returns a record that does not add up, keeps its last good file
 - Runs `scripts/refresh-prices.py` (stub — live marketplace scrapes are not implemented)
 - Writes `data/refresh.json` (`lastChecked`, `catalogAsOf`, whether the seed matched)
 - Validates the stamp (`npm run validate-refresh`)

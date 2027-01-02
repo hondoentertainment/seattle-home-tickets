@@ -4,7 +4,7 @@
   "team": "Seattle Mariners",
   "sport": "MLB",
   "season": "2027",
-  "asOf": "2026-12-29",
+  "asOf": "2027-01-02",
   "games": [
     {
       "id": "mariners-mlb-20270324",
@@ -597,7 +597,7 @@
       "positionLabel": "3rd in AL West",
       "source": "MLB Stats API standings",
       "sourceUrl": "https://www.mlb.com/mariners/standings",
-      "asOf": "2026-12-29",
+      "asOf": "2027-01-02",
       "last10": "6-4",
       "note": "Final regular-season record."
     }

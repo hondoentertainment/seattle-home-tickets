@@ -1,0 +1,89 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/college-football/team/_/id/264",
+  "team": "Washington Huskies",
+  "sport": "NCAA Football",
+  "season": "2026",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "uw-fb-20260906",
+      "date": "2026-09-06",
+      "opponent": "Washington State",
+      "venue": "Husky Stadium",
+      "timePt": "1:00 PM",
+      "tv": "NBC"
+    },
+    {
+      "id": "uw-fb-20260912",
+      "date": "2026-09-12",
+      "opponent": "Utah State",
+      "venue": "Husky Stadium",
+      "timePt": "12:30 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-fb-20260919",
+      "date": "2026-09-19",
+      "opponent": "Eastern Washington",
+      "venue": "Husky Stadium",
+      "timePt": "4:15 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-fb-20260926",
+      "date": "2026-09-26",
+      "opponent": "Minnesota",
+      "venue": "Husky Stadium",
+      "timePt": "8:00 PM",
+      "tv": "Fox"
+    },
+    {
+      "id": "uw-fb-20261009",
+      "date": "2026-10-09",
+      "opponent": "Iowa",
+      "venue": "Husky Stadium",
+      "timePt": "6:00 PM",
+      "tv": "Fox"
+    },
+    {
+      "id": "uw-fb-20261107",
+      "date": "2026-11-07",
+      "opponent": "Penn State",
+      "venue": "Husky Stadium",
+      "timePt": "12:30 PM",
+      "tv": "FS1"
+    },
+    {
+      "id": "uw-fb-20261121",
+      "date": "2026-11-21",
+      "opponent": "Indiana",
+      "venue": "Husky Stadium",
+      "timePt": "12:30 PM",
+      "tv": "Peacock"
+    }
+  ],
+  "standings": [
+    {
+      "id": "uw-fb-2026",
+      "team": "Washington Huskies",
+      "sport": "NCAA Football",
+      "league": "NCAA",
+      "conference": "Big Ten",
+      "season": "2026",
+      "status": "published",
+      "final": false,
+      "wins": 9,
+      "losses": 4,
+      "gamesPlayed": 13,
+      "recordLabel": "9–4",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/college-football/team/_/id/264",
+      "asOf": "2027-01-02",
+      "positionLabel": "5–4 in the Big Ten",
+      "conferenceWins": 5,
+      "conferenceLosses": 4,
+      "streak": "W4"
+    }
+  ]
+}

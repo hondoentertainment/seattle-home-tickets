@@ -1,0 +1,108 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/nfl/team/_/name/sea",
+  "team": "Seattle Seahawks",
+  "sport": "NFL",
+  "season": "2026",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "seahawks-nfl-20260909",
+      "date": "2026-09-09",
+      "opponent": "New England Patriots",
+      "venue": "Lumen Field",
+      "timePt": "5:20 PM",
+      "tv": "NBC"
+    },
+    {
+      "id": "seahawks-nfl-20261004",
+      "date": "2026-10-04",
+      "opponent": "Los Angeles Chargers",
+      "venue": "Lumen Field",
+      "timePt": "1:25 PM",
+      "tv": "CBS"
+    },
+    {
+      "id": "seahawks-nfl-20261011",
+      "date": "2026-10-11",
+      "opponent": "San Francisco 49ers",
+      "venue": "Lumen Field",
+      "timePt": "1:25 PM",
+      "tv": "Fox"
+    },
+    {
+      "id": "seahawks-nfl-20261025",
+      "date": "2026-10-25",
+      "opponent": "Kansas City Chiefs",
+      "venue": "Lumen Field",
+      "timePt": "5:20 PM",
+      "tv": "NBC"
+    },
+    {
+      "id": "seahawks-nfl-20261102",
+      "date": "2026-11-02",
+      "opponent": "Chicago Bears",
+      "venue": "Lumen Field",
+      "timePt": "5:15 PM",
+      "tv": "ESPN"
+    },
+    {
+      "id": "seahawks-nfl-20261108",
+      "date": "2026-11-08",
+      "opponent": "Arizona Cardinals",
+      "venue": "Lumen Field",
+      "timePt": "1:25 PM",
+      "tv": "Fox"
+    },
+    {
+      "id": "seahawks-nfl-20261207",
+      "date": "2026-12-07",
+      "opponent": "Dallas Cowboys",
+      "venue": "Lumen Field",
+      "timePt": "5:15 PM",
+      "tv": "ESPN / ABC"
+    },
+    {
+      "id": "seahawks-nfl-20261213",
+      "date": "2026-12-13",
+      "opponent": "New York Giants",
+      "venue": "Lumen Field",
+      "timePt": "1:25 PM",
+      "tv": "Fox"
+    },
+    {
+      "id": "seahawks-nfl-20261225",
+      "date": "2026-12-25",
+      "opponent": "Los Angeles Rams",
+      "venue": "Lumen Field",
+      "timePt": "5:15 PM",
+      "tv": "Fox"
+    }
+  ],
+  "standings": [
+    {
+      "id": "seahawks-nfl-2026",
+      "team": "Seattle Seahawks",
+      "sport": "NFL",
+      "league": "NFL",
+      "conference": "NFC",
+      "season": "2026",
+      "status": "published",
+      "final": false,
+      "wins": 10,
+      "losses": 5,
+      "gamesPlayed": 15,
+      "recordLabel": "10–5",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/nfl/team/_/name/sea",
+      "asOf": "2027-01-02",
+      "pct": ".667",
+      "rank": 2,
+      "rankOf": 4,
+      "positionLabel": "2nd in NFC West",
+      "division": "NFC West",
+      "ties": 0,
+      "streak": "W4"
+    }
+  ]
+}

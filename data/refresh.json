@@ -1,11 +1,21 @@
 {
-  "lastChecked": "2027-01-02T06:03:41-08:00",
+  "lastChecked": "2027-01-02T10:40:25-08:00",
   "timezone": "America/Los_Angeles",
   "catalogAsOf": "2026-09-06",
   "catalogMatchesSeed": true,
   "priceRefresh": "not-scraped",
   "feeds": {
-    "mlb": "2026-12-29"
+    "mlb": "2027-01-02",
+    "nhl": "2027-01-02",
+    "reign": "2027-01-02",
+    "seahawks": "2027-01-02",
+    "sounders": "2027-01-02",
+    "storm": "2027-01-02",
+    "su-mbb": "2027-01-02",
+    "su-wbb": "2027-01-02",
+    "uw-football": "2027-01-02",
+    "uw-mbb": "2027-01-02",
+    "uw-wbb": "2027-01-02"
   },
-  "notes": "Validated the published seed and read the official league feeds. Did not invent dates or scrape live ticket prices."
+  "notes": "Validated the published seed and read the league feeds. Did not invent dates or scrape live ticket prices."
 }

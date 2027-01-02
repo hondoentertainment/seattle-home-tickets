@@ -1,0 +1,91 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/soccer/standings/_/league/usa.1",
+  "team": "Seattle Sounders FC",
+  "sport": "MLS",
+  "season": "2027",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "sounders-mls-20270221",
+      "date": "2027-02-21",
+      "opponent": "Real Salt Lake",
+      "venue": "Lumen Field",
+      "timePt": "2:00 PM",
+      "tv": "Apple TV"
+    },
+    {
+      "id": "sounders-mls-20270310",
+      "date": "2027-03-10",
+      "opponent": "San Diego FC",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "Apple TV"
+    },
+    {
+      "id": "sounders-mls-20270313",
+      "date": "2027-03-13",
+      "opponent": "Sporting Kansas City",
+      "venue": "Lumen Field",
+      "timePt": "4:00 PM",
+      "tv": "Apple TV"
+    },
+    {
+      "id": "sounders-mls-20270403",
+      "date": "2027-04-03",
+      "opponent": "Portland Timbers",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "Apple TV"
+    },
+    {
+      "id": "sounders-mls-20270407",
+      "date": "2027-04-07",
+      "opponent": "LAFC",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "Apple TV"
+    },
+    {
+      "id": "sounders-mls-20270417",
+      "date": "2027-04-17",
+      "opponent": "FC Dallas",
+      "venue": "Lumen Field",
+      "timePt": "5:00 PM",
+      "tv": "Apple TV"
+    },
+    {
+      "id": "sounders-mls-20270501",
+      "date": "2027-05-01",
+      "opponent": "San Jose Earthquakes",
+      "venue": "Lumen Field",
+      "timePt": "2:00 PM",
+      "tv": "Apple TV"
+    }
+  ],
+  "standings": [
+    {
+      "id": "sounders-mls-2026",
+      "team": "Seattle Sounders FC",
+      "sport": "MLS",
+      "league": "MLS",
+      "conference": "Western Conference",
+      "season": "2026",
+      "status": "published",
+      "final": true,
+      "wins": 12,
+      "losses": 12,
+      "gamesPlayed": 34,
+      "recordLabel": "12–10–12",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/soccer/standings/_/league/usa.1",
+      "asOf": "2027-01-02",
+      "draws": 10,
+      "points": 46,
+      "rank": 8,
+      "rankOf": 15,
+      "positionLabel": "8th in West · 46 pts",
+      "note": "Final regular-season record."
+    }
+  ]
+}

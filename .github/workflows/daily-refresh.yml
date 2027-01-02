@@ -3,7 +3,7 @@ name: Daily catalog refresh
 # Honesty rules:
 # - lastChecked is the real Pacific timestamp from scripts/write-refresh-stamp.py
 # - catalogAsOf is copied from data/games.json (published seed), never invented
-# - Schedules and standings come only from official league feeds (scripts/sync-feeds.py).
+# - Schedules and standings come only from league feeds (scripts/sync-feeds.py).
 #   A feed that fails keeps its last good file.
 # - This job does not scrape live ticket prices or promo calendars
 # - Unpublished conference / HS / touring dates stay omitted
@@ -101,7 +101,7 @@ jobs:
 
       # Runs after the drift check, so a feed change is never mistaken for a
       # hand edit of the seed. Tests and the build must pass before it lands.
-      - name: Read official league feeds
+      - name: Read league feeds
         run: |
           python3 scripts/sync-feeds.py
           python3 scripts/generate-games.py
@@ -228,5 +228,5 @@ jobs:
             echo ""
             echo "- Seed drift: \`${{ steps.drift.outputs.changed || 'n/a' }}\`"
             echo "- Stamp pushed to main: \`${{ steps.stamp.outputs.pushed || 'n/a' }}\`"
-            echo "- Schedules and standings come from official league feeds. Ticket prices are **not** scraped."
+            echo "- Schedules and standings come from league feeds. Ticket prices are **not** scraped."
           } >> "$GITHUB_STEP_SUMMARY"
