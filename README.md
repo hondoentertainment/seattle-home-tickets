@@ -5,6 +5,8 @@ A Next.js (App Router) site that lists **published Seattle HOME sporting events*
 The GitHub repo and Vercel project stay `seattle-home-tickets`. User-facing name is **Seattle Home Games**.
 
 - **Home (`/`)** — Search + Filters, My teams chips + Home default control, game cards (date, monograms, price for qty, heart Save). First visit can pick teams in one short prompt. Header **Refresh** icon plus Profile. Mobile bottom nav: Home · Teams · Standings · More
+- **Plan (`/plan`)** — pick clubs, free days, group size, number of games and a total budget, and get a set of homes that fits. It favors theme nights, holidays and rivalries, mixes clubs, spaces games out, and never goes over budget or books two on one day. Swap any pick, save the set, share the link, or add it to a calendar
+- **Calendar (`/api/calendar`)** — a public calendar for clubs (`?team=`) or games (`?id=`). Apple, Outlook and Google can subscribe, so new dates and start times arrive on their own. `&download=1` gives a one-time `.ics`
 - **Holidays (`/holidays`)** — holiday showcase, badge key, and holiday-only browsing
 - **Teams (`/teams`)** — grouped Pro / College / Other tiles, Edit my teams sheet, plus Pin (college/HS tiles print the sport)
 - **Standings (`/standings`)** — published W–L / points tables per Seattle club; upcoming sports are listed without invented records. A table more than 14 days old is labeled an old snapshot
@@ -23,17 +25,17 @@ Seeded from official and league schedules researched **as of 6 September 2026**.
 
 | Club | Scope in `data/games.json` |
 | --- | --- |
-| Seattle Mariners | Remaining 2026 homes through season end (Sep 27 at T-Mobile Park) |
+| Seattle Mariners | 2026 homes from Sep 6, then every home from the official MLB schedule (81 for 2027), checked daily |
 | Seattle Seahawks | Full 2026 regular-season home slate (Weeks 17–18 are road) |
 | Seattle Kraken | 2 home preseason + all 41 Climate Pledge regular-season homes through Apr 2027. Finland Global Series omitted |
-| Seattle Sounders FC | Remaining 2026 MLS homes through Decision Day (Nov 7 vs LAFC) |
-| Seattle Reign FC | Remaining 2026 NWSL homes through Nov 1 vs Orlando |
-| Seattle Storm | Remaining 2026 WNBA homes (Aces Sep 17, Wings Sep 23) |
+| Seattle Sounders FC | 2026 homes from Sep 6, then every listed home from the daily feed (7 so far for 2027) |
+| Seattle Reign FC | 2026 homes from Sep 6, then every home from the daily feed (15 for 2027) |
+| Seattle Storm | 2026 homes from Sep 6, then every home from the daily feed (25 for 2027) |
 | UW Football | All 7 published 2026 homes |
-| UW Men’s Basketball | Published 2026-27 non-conference homes, Seattle Holiday Classic, and dated Big Ten homes (verified Dec 8, 2026). Away and neutral games omitted |
-| UW Women’s Basketball | Published dated 2026-27 homes, including Big Ten (verified Dec 8, 2026) |
+| UW Men’s Basketball | Every home from the daily feed, Big Ten included |
+| UW Women’s Basketball | Every home from the daily feed, Big Ten included |
 | UW Volleyball / M+W Soccer | Remaining 2026 fall homes |
-| Seattle U M/W Basketball | Men: published non-conference homes, Holiday Classic, and dated WCC homes. Women: all dated 2026-27 homes including WCC. Tip times verified Dec 8, 2026 |
+| Seattle U M/W Basketball | Every home from the daily feed, WCC included, plus the Holiday Classic |
 | SPU Volleyball + Basketball | Remaining 2026 VB homes and published 2026-27 basketball homes with listed opponents |
 | O'Dea / Ballard / Roosevelt / Rainier Beach / Eastside Catholic / Bellevue HS Football | Remaining 2026 published homes only (Metro / KingCo). Sport tagged **HS Football** |
 | Touring / exhibit sports | **None upcoming** with a published Seattle-city date after Sep 6, 2026. Exhibition / Touring sport + tag is wired for when dates publish |
@@ -62,6 +64,8 @@ The header stats show:
 - How many events are visible after filters
 - The **sum of estimates for the chosen quantity** if you bought every visible game
 - The average estimate per game at that quantity
+
+Mariners prices from 2027 on are carried over from the 2026 estimates by day of the week, and each row says so.
 
 ## Ticket links
 
@@ -147,20 +151,21 @@ What it **does**:
 
 - Checks out `main` (not the triggering branch)
 - Regenerates `data/games.json` from `scripts/generate-games.py` (published-date seed)
+- Reads league feeds with `scripts/sync-feeds.py` into `data/feeds/`, then merges them into the catalog and standings. Those are the MLB Stats API (Mariners), the NHL schedule and standings (Kraken), and ESPN's public schedule and standings JSON (Seahawks, Storm, Sounders, Reign, UW football and basketball, Seattle U basketball). ESPN and the NHL do not document these addresses, so they can change without notice. A feed that fails, returns a partial schedule, loses more than half its upcoming games, or returns a record that does not add up, keeps its last good file
 - Runs `scripts/refresh-prices.py` (stub — live marketplace scrapes are not implemented)
 - Writes `data/refresh.json` (`lastChecked`, `catalogAsOf`, whether the seed matched)
 - Validates the stamp (`npm run validate-refresh`)
 - Lints, tests and builds
 - If the catalog drifted from the seed: opens a PR (`chore/catalog-seed-drift`) for review
-- If the catalog matched: commits the last-checked stamp to `main` (rebase/retry on race; stamp PR if push is blocked) so Vercel redeploys and Home / footer update
+- If the seed matched: commits the stamp and any league feed changes to `main`, after lint, tests and the build pass (rebase/retry on race; stamp PR if push is blocked) so Vercel redeploys and Home / footer update
 - Writes a job summary so each run is visible in the Actions log
 
 What it **does not**:
 
 - Scrape official or secondary ticket sites for live prices
-- Invent unpublished conference basketball dates, live scores, or standings
+- Invent unpublished conference basketball dates, scores, or standings
 - Bump `games.json` `asOf` just because the clock moved
-- Pull standings or invent promo calendars (edit [`data/standings.json`](data/standings.json) when league tables move; edit [`data/promotions.json`](data/promotions.json) when clubs publish new nights)
+- Pull standings for clubs without a feed, or invent promo calendars (edit [`data/standings.json`](data/standings.json) when those tables move; edit [`data/promotions.json`](data/promotions.json) when clubs publish new nights)
 
 ### Header Refresh icon
 
@@ -195,7 +200,7 @@ npm run build
 npm start
 ```
 
-`npm run lint` runs ESLint, `npm run typecheck` runs TypeScript, and `npm test` runs the unit tests in `tests/` (dates, filters, share links, saved lists, and the published data files). CI runs all of them plus a build on every pull request. `npm run validate-refresh` checks `data/refresh.json` against `data/games.json` (same check the daily Action runs).
+`npm run lint` runs ESLint, `npm run typecheck` runs TypeScript, and `npm test` runs the unit tests in `tests/` (dates, filters, share links, saved lists, and the published data files). CI runs all of them plus a build on every pull request. `npm run validate-refresh` checks `data/refresh.json` against `data/games.json` (same check the daily Action runs). `python3 -m unittest discover -s scripts/tests` checks the league feed reader without a network.
 
 Data lives in [`data/games.json`](data/games.json). Published promotions live in [`data/promotions.json`](data/promotions.json). Types are in [`lib/types.ts`](lib/types.ts). To regenerate the game catalog after editing [`scripts/generate-games.py`](scripts/generate-games.py):
 
@@ -203,7 +208,7 @@ Data lives in [`data/games.json`](data/games.json). Published promotions live in
 python3 scripts/generate-games.py
 ```
 
-Standings live in [`data/standings.json`](data/standings.json) — the same seed style as the game catalog. Each row cites a published table and an `asOf` date. Refresh by editing that file when league tables move; the daily GitHub Action does **not** scrape live standings or invent college basketball records.
+Standings live in [`data/standings.json`](data/standings.json) — the same seed style as the game catalog. Each row cites a published table and an `asOf` date. Refresh by editing that file when league tables move; the daily GitHub Action only updates clubs that have an official feed in `data/feeds/`, whose row replaces the older hand-entered one.
 
 ## Stack
 
@@ -212,7 +217,7 @@ Standings live in [`data/standings.json`](data/standings.json) — the same seed
 - Auth.js v5 (Google) + optional Upstash Redis or Neon for Saved
 - `@vercel/analytics` (privacy-friendly page views; no custom domain required)
 - Web app manifest + service worker for an installable shell (offline Home after first visit; no push)
-- Static published JSON for the catalog (no live score or ticket APIs)
+- Published JSON for the catalog, updated daily from official league feeds where one exists (no live score or ticket APIs)
 
 ## Deploy on Vercel
 

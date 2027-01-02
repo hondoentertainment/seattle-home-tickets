@@ -1,0 +1,169 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/mens-college-basketball/team/_/id/2547",
+  "team": "Seattle U Redhawks",
+  "sport": "NCAA Men's Basketball",
+  "season": "2026-27",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "su-mbb-20261107",
+      "date": "2026-11-07",
+      "opponent": "Portland State",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261111",
+      "date": "2026-11-11",
+      "opponent": "UTSA",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261115",
+      "date": "2026-11-15",
+      "opponent": "Idaho State",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261128",
+      "date": "2026-11-28",
+      "opponent": "UC Irvine",
+      "venue": "Redhawk Center",
+      "timePt": "2:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261201",
+      "date": "2026-12-01",
+      "opponent": "Norfolk State",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261212",
+      "date": "2026-12-12",
+      "opponent": "Puget Sound",
+      "venue": "Redhawk Center",
+      "timePt": "5:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261215",
+      "date": "2026-12-15",
+      "opponent": "Austin Peay",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261219",
+      "date": "2026-12-19",
+      "opponent": "Washington State",
+      "venue": "Climate Pledge Arena",
+      "timePt": "4:30 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20261222",
+      "date": "2026-12-22",
+      "opponent": "UC Davis",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20270102",
+      "date": "2027-01-02",
+      "opponent": "Loyola Marymount",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20270106",
+      "date": "2027-01-06",
+      "opponent": "Pepperdine",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20270113",
+      "date": "2027-01-13",
+      "opponent": "San Francisco",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20270120",
+      "date": "2027-01-20",
+      "opponent": "San Diego",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20270123",
+      "date": "2027-01-23",
+      "opponent": "Portland",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-mbb-20270206",
+      "date": "2027-02-06",
+      "opponent": "Saint Mary's",
+      "venue": "Redhawk Center",
+      "timePt": "8:30 PM",
+      "tv": "ESPN2"
+    },
+    {
+      "id": "su-mbb-20270216",
+      "date": "2027-02-16",
+      "opponent": "Santa Clara",
+      "venue": "Redhawk Center",
+      "timePt": "8:00 PM",
+      "tv": "ESPN2"
+    },
+    {
+      "id": "su-mbb-20270220",
+      "date": "2027-02-20",
+      "opponent": "Denver",
+      "venue": "Redhawk Center",
+      "timePt": "7:00 PM",
+      "tv": "ESPN+"
+    }
+  ],
+  "standings": [
+    {
+      "id": "su-mbb-2026-27",
+      "team": "Seattle U Redhawks",
+      "sport": "NCAA Men's Basketball",
+      "league": "NCAA",
+      "conference": "WCC",
+      "season": "2026-27",
+      "status": "published",
+      "final": false,
+      "wins": 11,
+      "losses": 4,
+      "gamesPlayed": 15,
+      "recordLabel": "11–4",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/mens-college-basketball/team/_/id/2547",
+      "asOf": "2027-01-02",
+      "positionLabel": "0–0 in the WCC",
+      "conferenceWins": 0,
+      "conferenceLosses": 0,
+      "streak": "L1"
+    }
+  ]
+}

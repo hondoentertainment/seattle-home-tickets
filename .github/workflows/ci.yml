@@ -31,6 +31,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: python3 -m unittest discover -s scripts/tests
       - name: Catalog matches its generator
         run: |
           python3 scripts/generate-games.py

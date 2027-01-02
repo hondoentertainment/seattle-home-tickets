@@ -1,0 +1,177 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/mens-college-basketball/team/_/id/264",
+  "team": "Washington Huskies",
+  "sport": "NCAA Men's Basketball",
+  "season": "2026-27",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "uw-mbb-20261102",
+      "date": "2026-11-02",
+      "opponent": "Colgate",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-mbb-20261109",
+      "date": "2026-11-09",
+      "opponent": "Mississippi Valley State",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20261117",
+      "date": "2026-11-17",
+      "opponent": "Simon Fraser",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-mbb-20261119",
+      "date": "2026-11-19",
+      "opponent": "Utah Tech",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "6:00 PM",
+      "tv": "B1G+"
+    },
+    {
+      "id": "uw-mbb-20261129",
+      "date": "2026-11-29",
+      "opponent": "Norfolk State",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "4:30 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20261208",
+      "date": "2026-12-08",
+      "opponent": "Southern Utah",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20261213",
+      "date": "2026-12-13",
+      "opponent": "UCLA",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "5:00 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20261219",
+      "date": "2026-12-19",
+      "opponent": "Baylor",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "FS1"
+    },
+    {
+      "id": "uw-mbb-20261228",
+      "date": "2026-12-28",
+      "opponent": "Cornell",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "NBCSN"
+    },
+    {
+      "id": "uw-mbb-20270109",
+      "date": "2027-01-09",
+      "opponent": "Indiana",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "12:00 PM",
+      "tv": "Peacock"
+    },
+    {
+      "id": "uw-mbb-20270113",
+      "date": "2027-01-13",
+      "opponent": "Nebraska",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "8:00 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20270120",
+      "date": "2027-01-20",
+      "opponent": "Northwestern",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:30 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20270130",
+      "date": "2027-01-30",
+      "opponent": "Rutgers",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "1:00 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20270210",
+      "date": "2027-02-10",
+      "opponent": "USC",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:30 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20270220",
+      "date": "2027-02-20",
+      "opponent": "Maryland",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "2:00 PM",
+      "tv": "Peacock"
+    },
+    {
+      "id": "uw-mbb-20270223",
+      "date": "2027-02-23",
+      "opponent": "Illinois",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "FS1"
+    },
+    {
+      "id": "uw-mbb-20270227",
+      "date": "2027-02-27",
+      "opponent": "Purdue",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "5:30 PM",
+      "tv": "BTN"
+    },
+    {
+      "id": "uw-mbb-20270306",
+      "date": "2027-03-06",
+      "opponent": "Oregon",
+      "venue": "Alaska Airlines Arena",
+      "timePt": "7:00 PM",
+      "tv": "FS1"
+    }
+  ],
+  "standings": [
+    {
+      "id": "uw-mbb-2026-27",
+      "team": "Washington Huskies",
+      "sport": "NCAA Men's Basketball",
+      "league": "NCAA",
+      "conference": "Big Ten",
+      "season": "2026-27",
+      "status": "published",
+      "final": false,
+      "wins": 8,
+      "losses": 6,
+      "gamesPlayed": 14,
+      "recordLabel": "8–6",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/mens-college-basketball/team/_/id/264",
+      "asOf": "2027-01-02",
+      "positionLabel": "0–2 in the Big Ten",
+      "conferenceWins": 0,
+      "conferenceLosses": 2,
+      "streak": "W1"
+    }
+  ]
+}

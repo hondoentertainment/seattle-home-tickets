@@ -70,6 +70,29 @@ const faqs: { q: string; a: ReactNode }[] = [
     ),
   },
   {
+    q: "Can it plan a season for me?",
+    a: (
+      <>
+        Yes.{" "}
+        <Link href="/plan" className="text-accent hover:underline">
+          Plan
+        </Link>{" "}
+        takes your clubs, free days, group size and total budget, and picks games that fit. It
+        uses our unofficial estimates, so check real prices before you buy.
+      </>
+    ),
+  },
+  {
+    q: "Can I get games on my own calendar?",
+    a: (
+      <>
+        On Home, tap <span className="text-foreground">Add my teams to a calendar</span>. Apple,
+        Outlook and Google calendars keep checking for changes, so new dates and start times show
+        up by themselves. Any game, your Saved list or a plan can be added too.
+      </>
+    ),
+  },
+  {
     q: "How do search and filters work?",
     a: (
       <>
@@ -224,8 +247,8 @@ const faqs: { q: string; a: ReactNode }[] = [
         (and when someone runs it from the Actions tab or the header{" "}
         <strong>Refresh</strong> icon, if a dispatch token is configured). It
         writes a real last-checked timestamp in the footer, then commits
-        so Vercel redeploys. It does not scrape live prices, invent unpublished
-        dates, or pull standings. Catalog “as of” comes from the seed file, not from
+        so Vercel redeploys. It also reads the Mariners schedule and record from
+        MLB. It does not scrape live prices or invent unpublished dates. Catalog “as of” comes from the seed file, not from
         the clock. Header <strong>Refresh</strong> reloads this page and, when{" "}
         <code className="text-foreground">GH_REFRESH_TOKEN</code> is set, queues that
         Action — it will not claim a live rebuild. If the seed and{" "}

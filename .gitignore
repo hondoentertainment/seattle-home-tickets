@@ -43,3 +43,6 @@ next-env.d.ts
 
 # generated / local team artwork — monograms are code, not this folder
 /public/teams/
+
+# python
+__pycache__/

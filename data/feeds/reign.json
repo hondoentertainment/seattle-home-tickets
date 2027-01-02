@@ -1,0 +1,155 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/soccer/standings/_/league/usa.nwsl",
+  "team": "Seattle Reign FC",
+  "sport": "NWSL",
+  "season": "2027",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "reign-nwsl-20270220",
+      "date": "2027-02-20",
+      "opponent": "Washington Spirit",
+      "venue": "Lumen Field",
+      "timePt": "5:45 PM",
+      "tv": "ION"
+    },
+    {
+      "id": "reign-nwsl-20270314",
+      "date": "2027-03-14",
+      "opponent": "Angel City FC",
+      "venue": "Lumen Field",
+      "timePt": "5:00 PM",
+      "tv": "Roku"
+    },
+    {
+      "id": "reign-nwsl-20270404",
+      "date": "2027-04-04",
+      "opponent": "Denver Summit FC",
+      "venue": "Lumen Field",
+      "timePt": "5:00 PM",
+      "tv": "Roku"
+    },
+    {
+      "id": "reign-nwsl-20270507",
+      "date": "2027-05-07",
+      "opponent": "North Carolina Courage",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video"
+    },
+    {
+      "id": "reign-nwsl-20270523",
+      "date": "2027-05-23",
+      "opponent": "Bay FC",
+      "venue": "Lumen Field",
+      "timePt": "4:00 PM",
+      "tv": "Roku"
+    },
+    {
+      "id": "reign-nwsl-20270530",
+      "date": "2027-05-30",
+      "opponent": "Boston Legacy FC",
+      "venue": "Lumen Field",
+      "timePt": "4:00 PM",
+      "tv": "Roku"
+    },
+    {
+      "id": "reign-nwsl-20270801",
+      "date": "2027-08-01",
+      "opponent": "Racing Louisville FC",
+      "venue": "Lumen Field",
+      "timePt": "4:00 PM",
+      "tv": "Roku"
+    },
+    {
+      "id": "reign-nwsl-20270806",
+      "date": "2027-08-06",
+      "opponent": "Utah Royals",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "NWSL+"
+    },
+    {
+      "id": "reign-nwsl-20270815",
+      "date": "2027-08-15",
+      "opponent": "Houston Dash",
+      "venue": "Lumen Field",
+      "timePt": "6:00 PM",
+      "tv": "ESPN / ESPN Deportes"
+    },
+    {
+      "id": "reign-nwsl-20270824",
+      "date": "2027-08-24",
+      "opponent": "San Diego Wave FC",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "CBSSN"
+    },
+    {
+      "id": "reign-nwsl-20270914",
+      "date": "2027-09-14",
+      "opponent": "Chicago Stars FC",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "NWSL+"
+    },
+    {
+      "id": "reign-nwsl-20270918",
+      "date": "2027-09-18",
+      "opponent": "Gotham FC",
+      "venue": "Lumen Field",
+      "timePt": "5:45 PM",
+      "tv": "ION"
+    },
+    {
+      "id": "reign-nwsl-20271002",
+      "date": "2027-10-02",
+      "opponent": "Portland Thorns FC",
+      "venue": "Lumen Field",
+      "timePt": "1:00 PM",
+      "tv": "ION"
+    },
+    {
+      "id": "reign-nwsl-20271015",
+      "date": "2027-10-15",
+      "opponent": "Kansas City Current",
+      "venue": "Lumen Field",
+      "timePt": "7:00 PM",
+      "tv": "Prime Video"
+    },
+    {
+      "id": "reign-nwsl-20271023",
+      "date": "2027-10-23",
+      "opponent": "Orlando Pride",
+      "venue": "Lumen Field",
+      "timePt": "5:45 PM",
+      "tv": "ION"
+    }
+  ],
+  "standings": [
+    {
+      "id": "reign-nwsl-2026",
+      "team": "Seattle Reign FC",
+      "sport": "NWSL",
+      "league": "NWSL",
+      "conference": "NWSL",
+      "season": "2026",
+      "status": "published",
+      "final": true,
+      "wins": 14,
+      "losses": 11,
+      "gamesPlayed": 30,
+      "recordLabel": "14–5–11",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/soccer/standings/_/league/usa.nwsl",
+      "asOf": "2027-01-02",
+      "draws": 5,
+      "points": 47,
+      "rank": 8,
+      "rankOf": 16,
+      "positionLabel": "8th in NWSL · 47 pts",
+      "note": "Final regular-season record."
+    }
+  ]
+}

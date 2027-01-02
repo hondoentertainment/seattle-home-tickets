@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useState } from "react";
+import { CalendarLinks } from "@/components/calendar-links";
 import { PickTeamsPrompt } from "@/components/pick-teams-prompt";
 import { SegmentedControl } from "@/components/segmented-control";
 import { TeamMark } from "@/components/team-mark";
@@ -109,6 +111,24 @@ export function MyTeamsBar({
             })}
           </div>
         )}
+        <div className="flex flex-wrap items-start gap-2">
+          <Link
+            href="/plan"
+            className="inline-flex min-h-11 items-center rounded-full border border-accent/40 bg-accent/10 px-3 text-xs font-semibold text-accent"
+          >
+            Plan my season
+          </Link>
+          {pinned.length ? (
+            <details className="group min-w-0 open:basis-full">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-card-border px-3 text-xs font-semibold text-foreground hover:border-accent/50 [&::-webkit-details-marker]:hidden">
+                Add my teams to a calendar
+              </summary>
+              <div className="mt-2 rounded-2xl border border-card-border bg-card/80 p-3">
+                <CalendarLinks pick={{ teams: pinned }} />
+              </div>
+            </details>
+          ) : null}
+        </div>
         {picker}
       </div>
     );

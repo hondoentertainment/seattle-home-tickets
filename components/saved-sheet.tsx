@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import { AuthControls } from "@/components/auth-controls";
+import { calendarPath } from "@/lib/calendar";
 import { formatGameDateShort, formatUsd } from "@/lib/format";
 import { NO_TICKET_SALES_LINE, UNOFFICIAL_ESTIMATE_LINE } from "@/lib/legal";
 import { estimateForQty, qtyEstimateLabel } from "@/lib/quantity";
@@ -192,6 +193,13 @@ export function SavedSheet({
                 >
                   Show on Home
                 </button>
+                <a
+                  href={calendarPath({ ids: games.map((game) => game.id) }, true)}
+                  download
+                  className="inline-flex min-h-11 items-center rounded-full border border-card-border px-3 text-xs"
+                >
+                  Add to calendar
+                </a>
                 <button
                   type="button"
                   onClick={onClear}

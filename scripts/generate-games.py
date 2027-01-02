@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+import unicodedata
+from datetime import date, timedelta
 from pathlib import Path
+from statistics import median
 
 AS_OF = "2026-09-06"
 
@@ -109,6 +111,48 @@ for iso, opp, t, each in [
             m_note,
             m_src,
             "2026 MLB regular season (remaining homes; season ends Sep 27)",
+        )
+    )
+
+# --- Mariners homes from the official schedule feed (scripts/sync-feeds.py) ---
+# The feed has dates, times and opponents. Prices are carried over from the 2026
+# estimates above, averaged by day: weekdays 33, Fri 36, Sat 42, Sun 36.
+M_CARRIED = {"Fri": 36, "Sat": 42, "Sun": 36}
+M_CARRIED_WEEKDAY = 33
+FEEDS = Path(__file__).resolve().parents[1] / "data" / "feeds"
+
+
+def feed_games(name: str) -> list[dict]:
+    path = FEEDS / f"{name}.json"
+    return json.loads(path.read_text())["games"] if path.is_file() else []
+
+
+seeded = {g["id"] for g in games}
+home_openers: set[str] = set()
+for row in feed_games("mlb"):
+    year = row["date"][:4]
+    if not any(ident.startswith(f"mariners-mlb-{year}") for ident in seeded | home_openers):
+        home_openers.add(row["id"])
+    if row["id"] in seeded:
+        continue
+    each = M_CARRIED.get(dow(row["date"]), M_CARRIED_WEEKDAY)
+    note = PRO + f" Carried over from the 2026 estimates by day of the week; {year} prices not researched."
+    if row["id"] in home_openers:
+        note += " Home openers usually cost more than this."
+    games.append(
+        game(
+            "Seattle Mariners",
+            "MLB",
+            row["date"],
+            row["opponent"],
+            row["venue"],
+            row["timePt"],
+            "TBD",
+            each,
+            note,
+            f"MLB Stats API {year} schedule (checked daily)",
+            f"{year} MLB regular season",
+            slug=row["id"],
         )
     )
 
@@ -807,6 +851,119 @@ for iso, opp in [
         )
     )
 
+# --- Other clubs: daily league feeds on top of the researched list above ---
+# A feed row updates the researched game on the same date, or moves it when the
+# same opponent was rescheduled. Ids stay, so saved lists keep working. Prices
+# are never read from a feed: new games carry over the club's median estimate.
+FEED_SEASONS = {
+    "nhl": "{} NHL season",
+    "seahawks": "{} NFL season",
+    "storm": "{} WNBA regular season",
+    "sounders": "{} MLS season",
+    "reign": "{} NWSL regular season",
+    "uw-football": "{} FBS season",
+    "uw-mbb": "{} NCAA men's basketball",
+    "uw-wbb": "{} NCAA women's basketball",
+    "su-mbb": "{} NCAA men's basketball",
+    "su-wbb": "{} NCAA women's basketball",
+}
+# These play spring to fall, so the calendar year names the season.
+YEAR_SEASONS = {"storm", "sounders", "reign"}
+MOVED_WITHIN_DAYS = 60
+
+
+def same_club(a: str, b: str) -> bool:
+    """'Washington State (exhibition)' is 'Washington State'; 'LMU' is not matched."""
+
+    def plain(name: str) -> str:
+        text = unicodedata.normalize("NFD", name.split(" (")[0])
+        return "".join(c for c in text if c.isalnum()).lower()
+
+    return plain(a) == plain(b)
+
+
+def days_apart(a: str, b: str) -> int:
+    return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+
+
+def merge_feed(name: str) -> None:
+    path = FEEDS / f"{name}.json"
+    if not path.is_file():
+        return
+    feed = json.loads(path.read_text())
+    rows = feed["games"]
+    if not rows:
+        return
+    club = [g for g in games if g["team"] == feed["team"] and g["sport"] == feed["sport"]]
+    regular = [g for g in club if "-pre-" not in g["id"] and "exhibition" not in g["opponent"]]
+    each = round(median(g["estPriceEachUsd"] for g in regular))
+    last_seeded = max(g["date"] for g in regular)
+    by_date = {g["date"]: g for g in regular}
+    dates = {row["date"] for row in rows}
+    loose = [g for g in regular if g["date"] not in dates]
+    source = f"{feed['source']} (checked daily)"
+    opened: set[str] = set()
+    for row in rows:
+        known = by_date.get(row["date"])
+        if known is None:
+            known = next(
+                (
+                    g
+                    for g in loose
+                    if same_club(g["opponent"], row["opponent"])
+                    and days_apart(g["date"], row["date"]) <= MOVED_WITHIN_DAYS
+                ),
+                None,
+            )
+            if known:
+                loose.remove(known)
+                known["date"], known["day"] = row["date"], dow(row["date"])
+        if known:
+            if row["timePt"] != "TBD":
+                known["timePt"] = row["timePt"]
+            if row["tv"] != "TBD":
+                known["tv"] = row["tv"]
+            # The researched venue wins. ESPN lists Seattle U's usual gym even for the
+            # games the school has moved to Climate Pledge Arena.
+            known["source"] += f"; {source}"
+            continue
+        year = row["date"][:4]
+        season = year if name in YEAR_SEASONS else feed["season"]
+        if name in YEAR_SEASONS and row["date"] > last_seeded and year not in opened:
+            opened.add(year)
+            if year > last_seeded[:4]:
+                home_openers.add(row["id"])
+        college = feed["sport"].startswith("NCAA")
+        games.append(
+            game(
+                feed["team"],
+                feed["sport"],
+                row["date"],
+                row["opponent"],
+                row["venue"],
+                row["timePt"],
+                row["tv"],
+                each,
+                (COLLEGE if college else PRO)
+                + " Carried over from this club's usual estimate; this game was not researched."
+                + (" Conference games often cost more." if college else ""),
+                source,
+                FEED_SEASONS[name].format(season),
+                slug=row["id"],
+            )
+        )
+    # A researched game inside the feed's dates that the feed no longer lists was
+    # cancelled or moved away. Games the feed has not reached yet stay.
+    first, last = rows[0]["date"], rows[-1]["date"]
+    for g in loose:
+        if first < g["date"] < last and g["date"] > feed["asOf"]:
+            games.remove(g)
+            print(f"dropped {g['id']}: not in the {name} feed")
+
+
+for feed_name in FEED_SEASONS:
+    merge_feed(feed_name)
+
 MEN_SPORTS = {
     "MLB",
     "NFL",
@@ -832,11 +989,29 @@ WOMEN_SPORTS = {
 EXHIBITION_SPORTS = {"Exhibition", "Touring"}
 
 
+def holiday_weekend(iso: str) -> str | None:
+    """Memorial Day and Labor Day weekends (Sat-Mon), and July 4th, in any year."""
+    day = date.fromisoformat(iso)
+    if (day.month, day.day) == (7, 4):
+        return "July 4th"
+    to_monday = {5: 2, 6: 1, 0: 0}.get(day.weekday())
+    if to_monday is None:
+        return None
+    monday = day + timedelta(days=to_monday)
+    if monday.month == 9 and monday.day <= 7:
+        return "Labor Day weekend"
+    if monday.month == 5 and monday.day >= 25:
+        return "Memorial Day weekend"
+    return None
+
+
 def special_tags(g: dict) -> list[str]:
     iso = g["date"]
     tags: list[str] = []
-    if "2026-09-05" <= iso <= "2026-09-07":
-        tags.append("Labor Day weekend")
+    if g["id"] in home_openers:
+        tags.append("Home Opener")
+    if weekend := holiday_weekend(iso):
+        tags.append(weekend)
     if "2026-11-22" <= iso <= "2026-11-29":
         tags.append("Thanksgiving week")
     if iso == "2026-12-25":
@@ -901,6 +1076,9 @@ payload = {
     "priceDisclaimer": "All prices are unofficial mid-tier estimates for TWO seats researched as of early September 2026. They are not live marketplace quotes, face values, or a recommendation to buy. Always confirm on official club / Ticketmaster / secondary sites.",
     "sources": [
         "MLB.com, CBS Sports, Baseball-Reference — Mariners 2026",
+        "MLB Stats API — Mariners schedule from 2027 on, checked daily",
+        "NHL schedule — Kraken homes, checked daily",
+        "ESPN schedules — Seahawks, Storm, Sounders, Reign, UW football and basketball, Seattle U basketball, checked daily",
         "Seahawks.com schedule release; ESPN NFL 2026",
         "NHL.com/Kraken schedule + preseason releases; Wikipedia 2026–27 Kraken season (Dec 10 vs Washington Capitals start verified Dec 8, 2026 on Climate Pledge Arena)",
         "SoundersFC / MLS / Ticketmaster 2026 home listings",

@@ -1,0 +1,161 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/womens-college-basketball/team/_/id/2547",
+  "team": "Seattle U Redhawks",
+  "sport": "NCAA Women's Basketball",
+  "season": "2026-27",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "su-wbb-20261106",
+      "date": "2026-11-06",
+      "opponent": "UC Riverside",
+      "venue": "Redhawk Center",
+      "timePt": "6:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20261118",
+      "date": "2026-11-18",
+      "opponent": "Pacific Lutheran",
+      "venue": "Redhawk Center",
+      "timePt": "11:00 AM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20261125",
+      "date": "2026-11-25",
+      "opponent": "Weber State",
+      "venue": "Redhawk Center",
+      "timePt": "12:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20261129",
+      "date": "2026-11-29",
+      "opponent": "Montana",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20261205",
+      "date": "2026-12-05",
+      "opponent": "North Texas",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20261212",
+      "date": "2026-12-12",
+      "opponent": "Lewis & Clark",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20261218",
+      "date": "2026-12-18",
+      "opponent": "Portland State",
+      "venue": "Redhawk Center",
+      "timePt": "6:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270107",
+      "date": "2027-01-07",
+      "opponent": "Denver",
+      "venue": "Redhawk Center",
+      "timePt": "6:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270109",
+      "date": "2027-01-09",
+      "opponent": "San Diego",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270121",
+      "date": "2027-01-21",
+      "opponent": "San Francisco",
+      "venue": "Redhawk Center",
+      "timePt": "6:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270123",
+      "date": "2027-01-23",
+      "opponent": "Pepperdine",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270130",
+      "date": "2027-01-30",
+      "opponent": "Saint Mary's",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270211",
+      "date": "2027-02-11",
+      "opponent": "Santa Clara",
+      "venue": "Redhawk Center",
+      "timePt": "6:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270213",
+      "date": "2027-02-13",
+      "opponent": "Loyola Marymount",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270220",
+      "date": "2027-02-20",
+      "opponent": "Portland",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    },
+    {
+      "id": "su-wbb-20270227",
+      "date": "2027-02-27",
+      "opponent": "Pacific",
+      "venue": "Redhawk Center",
+      "timePt": "1:00 PM",
+      "tv": "ESPN+"
+    }
+  ],
+  "standings": [
+    {
+      "id": "su-wbb-2026-27",
+      "team": "Seattle U Redhawks",
+      "sport": "NCAA Women's Basketball",
+      "league": "NCAA",
+      "conference": "WCC",
+      "season": "2026-27",
+      "status": "published",
+      "final": false,
+      "wins": 8,
+      "losses": 6,
+      "gamesPlayed": 14,
+      "recordLabel": "8–6",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/womens-college-basketball/team/_/id/2547",
+      "asOf": "2027-01-02",
+      "positionLabel": "1–0 in the WCC",
+      "conferenceWins": 1,
+      "conferenceLosses": 0,
+      "streak": "W1"
+    }
+  ]
+}

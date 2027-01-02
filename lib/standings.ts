@@ -1,4 +1,5 @@
 import standingsJson from "@/data/standings.json";
+import { feeds } from "@/lib/feeds";
 import { pacificTodayIso, parseIsoDate } from "@/lib/format";
 import { markFor, sportTileLabel } from "@/lib/teams";
 import type { TeamMark } from "@/lib/teams";
@@ -14,6 +15,8 @@ export type StandingRow = {
   division?: string;
   season: string;
   status: StandingStatus;
+  /** The season is over, so this record will not change. */
+  final?: boolean;
   wins?: number;
   losses?: number;
   ties?: number;
@@ -44,7 +47,30 @@ export type StandingsCatalog = {
   rows: StandingRow[];
 };
 
-export const standingsCatalog = standingsJson as StandingsCatalog;
+/** Rows read from a league feed replace the hand-entered row for the same club and sport. */
+export function mergeStandings(
+  seed: readonly StandingRow[],
+  live: readonly StandingRow[],
+): StandingRow[] {
+  const key = (row: StandingRow) => `${row.team}|${row.sport}`;
+  const byClub = new Map(live.map((row) => [key(row), row]));
+  const merged = seed.map((row) => {
+    const fresh = byClub.get(key(row));
+    byClub.delete(key(row));
+    return fresh && fresh.asOf >= row.asOf ? fresh : row;
+  });
+  return [...merged, ...byClub.values()];
+}
+
+const seed = standingsJson as StandingsCatalog;
+
+export const standingsCatalog: StandingsCatalog = {
+  ...seed,
+  rows: mergeStandings(
+    seed.rows,
+    feeds.flatMap((feed) => feed.standings),
+  ),
+};
 
 export function standingMark(row: StandingRow): TeamMark | undefined {
   return markFor(row.team, row.sport);
@@ -68,6 +94,9 @@ export function daysSince(iso: string, today = pacificTodayIso()): number {
   return Math.max(0, Math.round((parseIsoDate(today) - parseIsoDate(iso)) / 86_400_000));
 }
 
-export function standingIsStale(row: Pick<StandingRow, "asOf">, today = pacificTodayIso()): boolean {
-  return daysSince(row.asOf, today) > STANDINGS_FRESH_DAYS;
+export function standingIsStale(
+  row: Pick<StandingRow, "asOf" | "final">,
+  today = pacificTodayIso(),
+): boolean {
+  return !row.final && daysSince(row.asOf, today) > STANDINGS_FRESH_DAYS;
 }

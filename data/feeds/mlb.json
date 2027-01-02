@@ -1,0 +1,605 @@
+{
+  "source": "MLB Stats API",
+  "sourceUrl": "https://www.mlb.com/mariners/schedule",
+  "team": "Seattle Mariners",
+  "sport": "MLB",
+  "season": "2027",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "mariners-mlb-20270324",
+      "date": "2027-03-24",
+      "opponent": "Boston Red Sox",
+      "venue": "T-Mobile Park",
+      "timePt": "5:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270326",
+      "date": "2027-03-26",
+      "opponent": "Boston Red Sox",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270327",
+      "date": "2027-03-27",
+      "opponent": "Boston Red Sox",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270328",
+      "date": "2027-03-28",
+      "opponent": "Boston Red Sox",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270329",
+      "date": "2027-03-29",
+      "opponent": "Texas Rangers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270330",
+      "date": "2027-03-30",
+      "opponent": "Texas Rangers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270331",
+      "date": "2027-03-31",
+      "opponent": "Texas Rangers",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270409",
+      "date": "2027-04-09",
+      "opponent": "Colorado Rockies",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270410",
+      "date": "2027-04-10",
+      "opponent": "Colorado Rockies",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270411",
+      "date": "2027-04-11",
+      "opponent": "Colorado Rockies",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270413",
+      "date": "2027-04-13",
+      "opponent": "Chicago White Sox",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270414",
+      "date": "2027-04-14",
+      "opponent": "Chicago White Sox",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270415",
+      "date": "2027-04-15",
+      "opponent": "Chicago White Sox",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270416",
+      "date": "2027-04-16",
+      "opponent": "Houston Astros",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270417",
+      "date": "2027-04-17",
+      "opponent": "Houston Astros",
+      "venue": "T-Mobile Park",
+      "timePt": "4:15 PM"
+    },
+    {
+      "id": "mariners-mlb-20270418",
+      "date": "2027-04-18",
+      "opponent": "Houston Astros",
+      "venue": "T-Mobile Park",
+      "timePt": "4:20 PM"
+    },
+    {
+      "id": "mariners-mlb-20270430",
+      "date": "2027-04-30",
+      "opponent": "Minnesota Twins",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270501",
+      "date": "2027-05-01",
+      "opponent": "Minnesota Twins",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270502",
+      "date": "2027-05-02",
+      "opponent": "Minnesota Twins",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270503",
+      "date": "2027-05-03",
+      "opponent": "Los Angeles Dodgers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270504",
+      "date": "2027-05-04",
+      "opponent": "Los Angeles Dodgers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270505",
+      "date": "2027-05-05",
+      "opponent": "Los Angeles Dodgers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270514",
+      "date": "2027-05-14",
+      "opponent": "Pittsburgh Pirates",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270515",
+      "date": "2027-05-15",
+      "opponent": "Pittsburgh Pirates",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270516",
+      "date": "2027-05-16",
+      "opponent": "Pittsburgh Pirates",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270521",
+      "date": "2027-05-21",
+      "opponent": "Tampa Bay Rays",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270522",
+      "date": "2027-05-22",
+      "opponent": "Tampa Bay Rays",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270523",
+      "date": "2027-05-23",
+      "opponent": "Tampa Bay Rays",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270524",
+      "date": "2027-05-24",
+      "opponent": "Athletics",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270525",
+      "date": "2027-05-25",
+      "opponent": "Athletics",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270526",
+      "date": "2027-05-26",
+      "opponent": "Athletics",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270604",
+      "date": "2027-06-04",
+      "opponent": "Washington Nationals",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270605",
+      "date": "2027-06-05",
+      "opponent": "Washington Nationals",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270606",
+      "date": "2027-06-06",
+      "opponent": "Washington Nationals",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270607",
+      "date": "2027-06-07",
+      "opponent": "St. Louis Cardinals",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270608",
+      "date": "2027-06-08",
+      "opponent": "St. Louis Cardinals",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270609",
+      "date": "2027-06-09",
+      "opponent": "St. Louis Cardinals",
+      "venue": "T-Mobile Park",
+      "timePt": "12:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270617",
+      "date": "2027-06-17",
+      "opponent": "Los Angeles Angels",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270618",
+      "date": "2027-06-18",
+      "opponent": "Los Angeles Angels",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270619",
+      "date": "2027-06-19",
+      "opponent": "Los Angeles Angels",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270620",
+      "date": "2027-06-20",
+      "opponent": "Los Angeles Angels",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270621",
+      "date": "2027-06-21",
+      "opponent": "Miami Marlins",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270622",
+      "date": "2027-06-22",
+      "opponent": "Miami Marlins",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270623",
+      "date": "2027-06-23",
+      "opponent": "Miami Marlins",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270706",
+      "date": "2027-07-06",
+      "opponent": "San Diego Padres",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270707",
+      "date": "2027-07-07",
+      "opponent": "San Diego Padres",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270708",
+      "date": "2027-07-08",
+      "opponent": "San Diego Padres",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270709",
+      "date": "2027-07-09",
+      "opponent": "Kansas City Royals",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270710",
+      "date": "2027-07-10",
+      "opponent": "Kansas City Royals",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270711",
+      "date": "2027-07-11",
+      "opponent": "Kansas City Royals",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270723",
+      "date": "2027-07-23",
+      "opponent": "New York Yankees",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270724",
+      "date": "2027-07-24",
+      "opponent": "New York Yankees",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270725",
+      "date": "2027-07-25",
+      "opponent": "New York Yankees",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270727",
+      "date": "2027-07-27",
+      "opponent": "Milwaukee Brewers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270728",
+      "date": "2027-07-28",
+      "opponent": "Milwaukee Brewers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270729",
+      "date": "2027-07-29",
+      "opponent": "Milwaukee Brewers",
+      "venue": "T-Mobile Park",
+      "timePt": "12:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270730",
+      "date": "2027-07-30",
+      "opponent": "Baltimore Orioles",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270731",
+      "date": "2027-07-31",
+      "opponent": "Baltimore Orioles",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270801",
+      "date": "2027-08-01",
+      "opponent": "Baltimore Orioles",
+      "venue": "T-Mobile Park",
+      "timePt": "1:15 PM"
+    },
+    {
+      "id": "mariners-mlb-20270809",
+      "date": "2027-08-09",
+      "opponent": "Cleveland Guardians",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270810",
+      "date": "2027-08-10",
+      "opponent": "Cleveland Guardians",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270811",
+      "date": "2027-08-11",
+      "opponent": "Cleveland Guardians",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270813",
+      "date": "2027-08-13",
+      "opponent": "Detroit Tigers",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270814",
+      "date": "2027-08-14",
+      "opponent": "Detroit Tigers",
+      "venue": "T-Mobile Park",
+      "timePt": "4:15 PM"
+    },
+    {
+      "id": "mariners-mlb-20270815",
+      "date": "2027-08-15",
+      "opponent": "Detroit Tigers",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270816",
+      "date": "2027-08-16",
+      "opponent": "Los Angeles Angels",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270817",
+      "date": "2027-08-17",
+      "opponent": "Los Angeles Angels",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270818",
+      "date": "2027-08-18",
+      "opponent": "Los Angeles Angels",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270827",
+      "date": "2027-08-27",
+      "opponent": "Houston Astros",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270828",
+      "date": "2027-08-28",
+      "opponent": "Houston Astros",
+      "venue": "T-Mobile Park",
+      "timePt": "4:15 PM"
+    },
+    {
+      "id": "mariners-mlb-20270829",
+      "date": "2027-08-29",
+      "opponent": "Houston Astros",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270830",
+      "date": "2027-08-30",
+      "opponent": "Athletics",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270831",
+      "date": "2027-08-31",
+      "opponent": "Athletics",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270901",
+      "date": "2027-09-01",
+      "opponent": "Athletics",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270913",
+      "date": "2027-09-13",
+      "opponent": "Texas Rangers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270914",
+      "date": "2027-09-14",
+      "opponent": "Texas Rangers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270915",
+      "date": "2027-09-15",
+      "opponent": "Texas Rangers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270916",
+      "date": "2027-09-16",
+      "opponent": "Texas Rangers",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270917",
+      "date": "2027-09-17",
+      "opponent": "Toronto Blue Jays",
+      "venue": "T-Mobile Park",
+      "timePt": "7:10 PM"
+    },
+    {
+      "id": "mariners-mlb-20270918",
+      "date": "2027-09-18",
+      "opponent": "Toronto Blue Jays",
+      "venue": "T-Mobile Park",
+      "timePt": "6:40 PM"
+    },
+    {
+      "id": "mariners-mlb-20270919",
+      "date": "2027-09-19",
+      "opponent": "Toronto Blue Jays",
+      "venue": "T-Mobile Park",
+      "timePt": "1:10 PM"
+    }
+  ],
+  "standings": [
+    {
+      "id": "mariners-mlb-2026",
+      "team": "Seattle Mariners",
+      "sport": "MLB",
+      "league": "MLB",
+      "conference": "American League",
+      "division": "AL West",
+      "season": "2026",
+      "status": "published",
+      "final": true,
+      "wins": 76,
+      "losses": 86,
+      "gamesPlayed": 162,
+      "pct": ".469",
+      "rank": 3,
+      "rankOf": 5,
+      "gamesBack": 5,
+      "streak": "W2",
+      "recordLabel": "76–86",
+      "positionLabel": "3rd in AL West",
+      "source": "MLB Stats API standings",
+      "sourceUrl": "https://www.mlb.com/mariners/standings",
+      "asOf": "2027-01-02",
+      "last10": "6-4",
+      "note": "Final regular-season record."
+    }
+  ]
+}

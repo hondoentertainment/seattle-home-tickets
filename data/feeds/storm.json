@@ -1,0 +1,236 @@
+{
+  "source": "ESPN schedule",
+  "sourceUrl": "https://www.espn.com/wnba/team/_/name/sea",
+  "team": "Seattle Storm",
+  "sport": "WNBA",
+  "season": "2026",
+  "asOf": "2027-01-02",
+  "games": [
+    {
+      "id": "storm-wnba-20270516",
+      "date": "2027-05-16",
+      "opponent": "Washington Mystics",
+      "venue": "Climate Pledge Arena",
+      "timePt": "3:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270517",
+      "date": "2027-05-17",
+      "opponent": "Indiana Fever",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270521",
+      "date": "2027-05-21",
+      "opponent": "Minnesota Lynx",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270523",
+      "date": "2027-05-23",
+      "opponent": "Toronto Tempo",
+      "venue": "Climate Pledge Arena",
+      "timePt": "3:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270526",
+      "date": "2027-05-26",
+      "opponent": "Atlanta Dream",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270606",
+      "date": "2027-06-06",
+      "opponent": "Portland Fire",
+      "venue": "Climate Pledge Arena",
+      "timePt": "3:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270609",
+      "date": "2027-06-09",
+      "opponent": "Las Vegas Aces",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270615",
+      "date": "2027-06-15",
+      "opponent": "Minnesota Lynx",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270617",
+      "date": "2027-06-17",
+      "opponent": "Dallas Wings",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270622",
+      "date": "2027-06-22",
+      "opponent": "Phoenix Mercury",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270624",
+      "date": "2027-06-24",
+      "opponent": "Indiana Fever",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270626",
+      "date": "2027-06-26",
+      "opponent": "Houston Comets",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270702",
+      "date": "2027-07-02",
+      "opponent": "New York Liberty",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270719",
+      "date": "2027-07-19",
+      "opponent": "Washington Mystics",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270725",
+      "date": "2027-07-25",
+      "opponent": "Phoenix Mercury",
+      "venue": "Climate Pledge Arena",
+      "timePt": "3:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270727",
+      "date": "2027-07-27",
+      "opponent": "Los Angeles Sparks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "12:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270807",
+      "date": "2027-08-07",
+      "opponent": "Portland Fire",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270809",
+      "date": "2027-08-09",
+      "opponent": "Golden State Valkyries",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270812",
+      "date": "2027-08-12",
+      "opponent": "Las Vegas Aces",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270815",
+      "date": "2027-08-15",
+      "opponent": "Los Angeles Sparks",
+      "venue": "Climate Pledge Arena",
+      "timePt": "3:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270816",
+      "date": "2027-08-16",
+      "opponent": "Toronto Tempo",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270828",
+      "date": "2027-08-28",
+      "opponent": "Atlanta Dream",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270830",
+      "date": "2027-08-30",
+      "opponent": "Chicago Sky",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270909",
+      "date": "2027-09-09",
+      "opponent": "New York Liberty",
+      "venue": "Climate Pledge Arena",
+      "timePt": "7:00 PM",
+      "tv": "TBD"
+    },
+    {
+      "id": "storm-wnba-20270911",
+      "date": "2027-09-11",
+      "opponent": "Golden State Valkyries",
+      "venue": "Climate Pledge Arena",
+      "timePt": "6:00 PM",
+      "tv": "TBD"
+    }
+  ],
+  "standings": [
+    {
+      "id": "storm-wnba-2026",
+      "team": "Seattle Storm",
+      "sport": "WNBA",
+      "league": "WNBA",
+      "conference": "Western Conference",
+      "season": "2026",
+      "status": "published",
+      "final": true,
+      "wins": 8,
+      "losses": 36,
+      "gamesPlayed": 44,
+      "recordLabel": "8–36",
+      "source": "ESPN standings",
+      "sourceUrl": "https://www.espn.com/wnba/team/_/name/sea",
+      "asOf": "2027-01-02",
+      "pct": ".182",
+      "rank": 8,
+      "rankOf": 8,
+      "positionLabel": "8th in the West",
+      "last10": "2-8",
+      "streak": "L5",
+      "note": "Final regular-season record."
+    }
+  ]
+}
