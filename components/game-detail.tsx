@@ -13,6 +13,7 @@ import {
   IconTag,
   IconCalendar,
 } from "@/components/ui-icons";
+import { calendarPath } from "@/lib/calendar";
 import { venueFor } from "@/lib/catalog";
 import { formatGameDate, formatSpecialTag, formatUsd } from "@/lib/format";
 import { estimateSpreadLabel, priceBandId, PRICE_BAND_LABELS } from "@/lib/price-band";
@@ -228,7 +229,14 @@ export function GameDetail({
             </a>
           ) : null}
           {onToggleSave ? (
-            <div className="flex justify-center">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <a
+                href={calendarPath({ ids: [game.id] }, true)}
+                download
+                className="inline-flex min-h-11 items-center rounded-xl border border-card-border px-3.5 text-sm text-foreground hover:border-accent/50"
+              >
+                Add to calendar
+              </a>
               <SaveToggle
                 saved={saved}
                 onToggle={onToggleSave}

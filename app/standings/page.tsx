@@ -42,8 +42,8 @@ export default function StandingsPage() {
         Standings
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-        Records come from the source named on each card. {feedTeams} {feeds.length === 1 ? "is" : "are"}{" "}
-        checked every morning against the league feed. Other clubs are copied by hand, and each card
+        Records come from the source named on each card. {feedTeams} are checked
+        every morning against the league feed. Other clubs are copied by hand, and each card
         shows the date. Where no table was published, the card says so instead of guessing.
       </p>
       <p className="mt-3 text-sm">

@@ -122,7 +122,9 @@ jobs:
         run: npm run lint
 
       - name: Test
-        run: npm test
+        run: |
+          npm test
+          python3 -m unittest discover -s scripts/tests
 
       - name: Build
         run: npm run build

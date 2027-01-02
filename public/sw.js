@@ -1,4 +1,4 @@
-const CACHE = "sht-shell-v1";
+const CACHE = "sht-shell-v2";
 const PRECACHE = ["/", "/offline", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -24,13 +24,18 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Saved lists, refresh status and calendars must always come from the server.
+  if (url.pathname.startsWith("/api/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("/", copy)).catch(() => {});
+          // Only Home is the offline shell. Other pages must not replace it.
+          if (response.ok && url.pathname === "/") {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put("/", copy)).catch(() => {});
+          }
           return response;
         })
         .catch(async () => (await caches.match("/")) || caches.match("/offline")),

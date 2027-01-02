@@ -28,8 +28,8 @@ describe("published catalog", () => {
     expect(dates).toEqual([...dates].sort());
   });
 
-  it("never books one team in the same sport twice on a day", () => {
-    const keys = catalog.games.map((game) => `${game.team}|${game.sport}|${game.date}`);
+  it("lists a second game on one day only for a doubleheader", () => {
+    const keys = catalog.games.map((game) => `${game.team}|${game.sport}|${game.date}|${game.id.match(/-g\d$/)?.[0] ?? ""}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
 

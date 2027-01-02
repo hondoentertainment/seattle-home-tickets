@@ -9,6 +9,7 @@ import { PRODUCT_NAME } from "@/lib/brand";
 import {
   IconBell,
   IconCalendar,
+  IconCheck,
   IconChart,
   IconChevron,
   IconClose,
@@ -26,6 +27,7 @@ import {
 
 const PRIMARY = [
   { href: "/", label: "Home", icon: IconHome },
+  { href: "/plan", label: "Plan", icon: IconCheck },
   { href: "/teams", label: "Teams", icon: IconJersey },
   { href: "/standings", label: "Standings", icon: IconTrophy },
 ] as const;
@@ -224,7 +226,7 @@ export function SiteNav() {
         aria-label="Primary"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-card-border/80 bg-background/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur lg:hidden"
       >
-        <div className="grid h-16 grid-cols-4">
+        <div className="grid h-16 grid-cols-5">
           {PRIMARY.map((link) => {
             const active = isActive(pathname, link.href);
             const Icon = link.icon;
