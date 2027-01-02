@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 AS_OF = "2026-09-06"
@@ -107,6 +107,48 @@ for iso, opp, t, each in [
             m_note,
             m_src,
             "2026 MLB regular season (remaining homes; season ends Sep 27)",
+        )
+    )
+
+# --- Mariners homes from the official schedule feed (scripts/sync-feeds.py) ---
+# The feed has dates, times and opponents. Prices are carried over from the 2026
+# estimates above, averaged by day: weekdays 33, Fri 36, Sat 42, Sun 36.
+M_CARRIED = {"Fri": 36, "Sat": 42, "Sun": 36}
+M_CARRIED_WEEKDAY = 33
+FEEDS = Path(__file__).resolve().parents[1] / "data" / "feeds"
+
+
+def feed_games(name: str) -> list[dict]:
+    path = FEEDS / f"{name}.json"
+    return json.loads(path.read_text())["games"] if path.is_file() else []
+
+
+seeded = {g["id"] for g in games}
+home_openers: set[str] = set()
+for row in feed_games("mlb"):
+    year = row["date"][:4]
+    if not any(ident.startswith(f"mariners-mlb-{year}") for ident in seeded | home_openers):
+        home_openers.add(row["id"])
+    if row["id"] in seeded:
+        continue
+    each = M_CARRIED.get(dow(row["date"]), M_CARRIED_WEEKDAY)
+    note = PRO + f" Carried over from the 2026 estimates by day of the week; {year} prices not researched."
+    if row["id"] in home_openers:
+        note += " Home openers usually cost more than this."
+    games.append(
+        game(
+            "Seattle Mariners",
+            "MLB",
+            row["date"],
+            row["opponent"],
+            row["venue"],
+            row["timePt"],
+            "TBD",
+            each,
+            note,
+            f"MLB Stats API {year} schedule (checked daily)",
+            f"{year} MLB regular season",
+            slug=row["id"],
         )
     )
 
@@ -784,11 +826,29 @@ WOMEN_SPORTS = {
 EXHIBITION_SPORTS = {"Exhibition", "Touring"}
 
 
+def holiday_weekend(iso: str) -> str | None:
+    """Memorial Day and Labor Day weekends (Sat-Mon), and July 4th, in any year."""
+    day = date.fromisoformat(iso)
+    if (day.month, day.day) == (7, 4):
+        return "July 4th"
+    to_monday = {5: 2, 6: 1, 0: 0}.get(day.weekday())
+    if to_monday is None:
+        return None
+    monday = day + timedelta(days=to_monday)
+    if monday.month == 9 and monday.day <= 7:
+        return "Labor Day weekend"
+    if monday.month == 5 and monday.day >= 25:
+        return "Memorial Day weekend"
+    return None
+
+
 def special_tags(g: dict) -> list[str]:
     iso = g["date"]
     tags: list[str] = []
-    if "2026-09-05" <= iso <= "2026-09-07":
-        tags.append("Labor Day weekend")
+    if g["id"] in home_openers:
+        tags.append("Home Opener")
+    if weekend := holiday_weekend(iso):
+        tags.append(weekend)
     if "2026-11-22" <= iso <= "2026-11-29":
         tags.append("Thanksgiving week")
     if iso == "2026-12-25":
@@ -853,6 +913,7 @@ payload = {
     "priceDisclaimer": "All prices are unofficial mid-tier estimates for TWO seats researched as of early September 2026. They are not live marketplace quotes, face values, or a recommendation to buy. Always confirm on official club / Ticketmaster / secondary sites.",
     "sources": [
         "MLB.com, CBS Sports, Baseball-Reference — Mariners 2026",
+        "MLB Stats API — Mariners schedule from 2027 on, checked daily",
         "Seahawks.com schedule release; ESPN NFL 2026",
         "NHL.com/Kraken schedule + preseason releases; Wikipedia 2026–27 Kraken season",
         "SoundersFC / MLS / Ticketmaster 2026 home listings",

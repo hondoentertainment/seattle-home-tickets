@@ -6,6 +6,8 @@ export type RefreshStamp = {
   catalogAsOf: string;
   catalogMatchesSeed: boolean;
   priceRefresh: string;
+  /** Date each official league feed was last read, by feed name. */
+  feeds?: Record<string, string>;
   notes: string;
 };
 

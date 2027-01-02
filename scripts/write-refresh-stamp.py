@@ -3,7 +3,8 @@
 
 lastChecked is the real America/Los_Angeles clock at stamp time.
 catalogAsOf is copied from data/games.json — never invented.
-This script does not scrape tickets, standings, or promotions.
+feeds lists the date each official feed in data/feeds/ was last read.
+This script does not scrape tickets or promotions.
 """
 
 from __future__ import annotations
@@ -17,7 +18,12 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "games.json"
 OUT = ROOT / "data" / "refresh.json"
+FEEDS = ROOT / "data" / "feeds"
 PT = ZoneInfo("America/Los_Angeles")
+
+
+def feed_dates() -> dict[str, str]:
+    return {path.stem: json.loads(path.read_text())["asOf"] for path in sorted(FEEDS.glob("*.json"))}
 
 
 def main() -> None:
@@ -34,8 +40,10 @@ def main() -> None:
         "catalogAsOf": catalog_as_of,
         "catalogMatchesSeed": matches,
         "priceRefresh": "not-scraped",
+        "feeds": feed_dates(),
         "notes": (
-            "Validated the published seed. Did not invent dates or scrape live ticket prices."
+            "Validated the published seed and read the official league feeds. "
+            "Did not invent dates or scrape live ticket prices."
             if matches
             else "Seed and data/games.json differ. Open a PR with the regenerated catalog; do not invent dates."
         ),

@@ -1,8 +1,11 @@
 {
-  "lastChecked": "2026-12-29T07:06:05-08:00",
+  "lastChecked": "2026-12-29T15:37:48-08:00",
   "timezone": "America/Los_Angeles",
   "catalogAsOf": "2026-09-06",
   "catalogMatchesSeed": true,
   "priceRefresh": "not-scraped",
-  "notes": "Validated the published seed. Did not invent dates or scrape live ticket prices."
+  "feeds": {
+    "mlb": "2026-12-29"
+  },
+  "notes": "Validated the published seed and read the official league feeds. Did not invent dates or scrape live ticket prices."
 }

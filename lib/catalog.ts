@@ -53,6 +53,9 @@ const HOLIDAY_PRIORITY = [
   "New Year's",
   "Decision Day",
   "Labor Day weekend",
+  "Home Opener",
+  "July 4th",
+  "Memorial Day weekend",
 ];
 
 export function isHolidayGame(game: { specialTags: string[] }): boolean {
@@ -79,6 +82,9 @@ export const HOLIDAY_TAG_BLURBS: Record<string, string> = {
   "New Year's": "New Year’s Eve / Day and the adjacent weekend.",
   "Decision Day": "MLS Decision Day.",
   "Labor Day weekend": "Homes on Labor Day weekend.",
+  "Home Opener": "First Mariners home game of a new season.",
+  "July 4th": "Homes on Independence Day.",
+  "Memorial Day weekend": "Homes on Memorial Day weekend.",
   "MLK Day": "Homes on Martin Luther King Jr. Day.",
   "Presidents Day": "Homes on Presidents Day.",
   Rivalry: "Selected rivalry matchups (Hawks–49ers/Rams, Kraken–Canucks/Oilers, Sounders–LAFC, Apple Cup).",
