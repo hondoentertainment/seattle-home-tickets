@@ -41,7 +41,7 @@ Seeded from official and league schedules researched **as of 6 September 2026**.
 | Touring / exhibit sports | **None upcoming** with a published Seattle-city date after Sep 6, 2026. Exhibition / Touring sport + tag is wired for when dates publish |
 | Seattle Torrent (PWHL) | Standings row only — 2026–27 Climate Pledge schedule unpublished |
 
-Away games are excluded. If a conference basketball slate, HS conference week, or touring date was not published yet, it was omitted rather than invented.
+Away games are excluded. If a conference basketball slate, HS conference week, or touring date was not published yet, it was omitted rather than invented. Big Ten and WCC Seattle home dates published as of Dec 8, 2026 are included.
 
 ## My teams, bundles, and group Saved
 
